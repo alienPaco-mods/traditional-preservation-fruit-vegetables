@@ -589,6 +589,8 @@ end
 
 M.KRAUT_KIND = BrineBarrel.kind({
     id = "kraut",
+    -- A barrel packed before Core recorded the kind is kraut: the only kind there was.
+    legacy = true,
     getLedger = function() return M.getLedger() end,
     capacity = M.BARREL_MAX,
     least = M.BARREL_MIN,

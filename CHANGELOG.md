@@ -1,5 +1,12 @@
 # Changelog: Traditional Preservation (Fruits and Vegetables)
 
+## 0.0.27
+- The kraut's words are its own barrels' only (`BrineBarrelUI.words(..., "kraut")`, Core 0.1.94): with Dairy's brined
+  cheese also on the Brine Barrel, an empty barrel speaks Core's words and lists both. A barrel packed before Core
+  recorded the kind is the kraut's (`legacy`). Needs Core 0.1.94.
+- Kraut brine reads **Brine (Kraut)**, its mould **Brine (Kraut, Mouldy)** (user, session 89: the brines read as one
+  family, Core's Brine and Dairy's Brine (Cheese) beside them). Display names only: the fluid ids are unchanged.
+
 ## 0.0.26
 - **The Kraut Barrel is TP Core's Brine Barrel now** (user, 2026-11-28; ROADMAP section 9, step c): the station, its
   stages, the press and Unseal, the starter, the brine tank, the action, the entity, the barrel's tiles and icons, its

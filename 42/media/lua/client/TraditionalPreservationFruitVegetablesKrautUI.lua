@@ -66,7 +66,7 @@ BrineBarrelUI.words({
     buttonTake = KEY .. "ButtonTake", noteDrag = KEY .. "NoteDrag", infoAssumes = KEY .. "InfoAssumes", lore = KEY .. "Lore",
     infoContents = KEY .. "InfoContents", infoWork = KEY .. "InfoFerment", barText = KEY .. "BarText",
     refusal = refusalText,
-})
+}, M.KRAUT_KIND.id)
 
 -- The pack rows, in menu order: Pack Cabbage, Pack Turnip, then Add Apple and Add Carrot as the heads allow.
 local function packs(barrel)
