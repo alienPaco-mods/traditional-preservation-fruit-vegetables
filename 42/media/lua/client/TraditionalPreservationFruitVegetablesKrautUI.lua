@@ -8,8 +8,9 @@ local InfoWindow = require "TraditionalPreservationCore/InfoWindow"
 
 local M = TraditionalPreservationFruitVegetables
 local say = UI.say
-local ICONS = { cabbage = "Item_Cabbage", turnip = "Item_Turnip", apple = "Item_Apple", carrot = "Item_Carrots",
-    Sauerkraut = "media/textures/Item_Sauerkraut.png", SauerTurnip = "media/textures/Item_SauerTurnip.png" }
+local ICONS = { cabbage = "Item_Cabbage", turnip = "Item_Turnip", kale = "Item_Kale", apple = "Item_Apple",
+    carrot = "Item_Carrots", Sauerkraut = "media/textures/Item_Sauerkraut.png",
+    SauerTurnip = "media/textures/Item_SauerTurnip.png", SauerKale = "media/textures/Item_SauerKale.png" }
 TraditionalPreservationFruitVegetablesKrautUI = {}
 local KrautUI = TraditionalPreservationFruitVegetablesKrautUI
 
@@ -68,7 +69,7 @@ BrineBarrelUI.words({
     refusal = refusalText,
 }, M.KRAUT_KIND.id)
 
--- The pack rows, in menu order: Pack Cabbage, Pack Turnip, then Add Apple and Add Carrot as the heads allow.
+-- The pack rows, in menu order: Pack Cabbage, Pack Turnip, Pack Kale, then Add Apple and Add Carrot as the heads allow.
 local function packs(barrel)
     local heads = M.headCount(barrel)
     local rows = {}
@@ -83,7 +84,7 @@ local function packs(barrel)
     return rows
 end
 
--- What comes out and goes back: Sauerkraut, then Sauer Turnip.
+-- What comes out and goes back: Sauerkraut, Sauer Turnip, then Sauer Kale.
 local PRODUCTS = {}
 for _, kind in ipairs(M.KRAUT_KINDS) do
     local product = M.KRAUTS[kind].product
@@ -97,13 +98,15 @@ end
 local function contentsText(barrel)
     local apples = barrel.apples or M.extraCount(barrel, "apple")
     local carrots = barrel.carrots or M.extraCount(barrel, "carrot")
-    return say(KEY .. "Contents", M.headCount(barrel, "cabbage"), M.headCount(barrel, "turnip"), apples, carrots)
+    return say(KEY .. "Contents", M.headCount(barrel, "cabbage"), M.headCount(barrel, "turnip"), M.headCount(barrel, "kale"),
+        apples, carrots)
 end
 
 -- Kraut Barrel Info's pieces (art/kraut_info_mock.png), drawn in Core's Brine Barrel window.
 local LOAD_COLOUR, SPOILED_COLOUR = { 0.59, 0.51, 0.39 }, { 0.35, 0.31, 0.24 }
 -- The cells' pattern by kind (tools/cell_patterns.py in TP Core).
-local PATTERNS = { cabbage = "media/textures/TPCell_Cabbage.png", turnip = "media/textures/TPCell_Turnip.png" }
+local PATTERNS = { cabbage = "media/textures/TPCell_Cabbage.png", turnip = "media/textures/TPCell_Turnip.png",
+    kale = "media/textures/TPCell_Kale.png" }
 
 -- Heads of each kind in the barrel now: packed, or once sealed the portions left (all of them until it is ready).
 local function headsOf(barrel, kind)
@@ -159,12 +162,13 @@ function KrautUI.rows(status)
     }
 end
 
--- "30 cabbages, 1 turnip": each kind there, one or many, joined; nil when none.
-local function countsText(counts)
+-- "30 cabbages, 1 turnip": each kind there, one or many, joined; nil when none. word: the text key's stem, "Count_"
+-- for heads or "Portions_" for the kraut ready.
+local function countsText(counts, word)
     local parts = {}
-    for _, entry in ipairs(counts) do
-        local n, kind = entry[1], entry[2]
-        if n > 0 then table.insert(parts, say(KEY .. "Count_" .. kind .. (n == 1 and "_one" or ""), n)) end
+    for _, kind in ipairs(M.KRAUT_KINDS) do
+        local n = counts[kind]
+        if n > 0 then table.insert(parts, say(KEY .. (word or "Count_") .. kind .. (n == 1 and "_one" or ""), n)) end
     end
     return #parts > 0 and table.concat(parts, ", ") or nil
 end
@@ -223,7 +227,11 @@ function KrautUI.judgeDrop(barrel, items)
             if M.KRAUT_OF_HEAD[item:getFullType()] and item:getAge() > item:getOffAge() then stale = stale + 1 end
         end
         if stale > 0 then table.insert(judged.lines, say(KEY .. "DropStale", stale)) end
-        judged.pattern = PATTERNS[(added.turnip or 0) > (added.cabbage or 0) and "turnip" or "cabbage"]
+        local most = "cabbage"
+        for _, kind in ipairs(M.KRAUT_KINDS) do
+            if (added[kind] or 0) > (added[most] or 0) then most = kind end
+        end
+        judged.pattern = PATTERNS[most]
     end
     if refusal then
         judged.refused = refusal == "NotKraut" and getText(KEY .. "DropNotKraut") or refusal == "Rotten" and getText(KEY .. "DropRotten")
@@ -261,15 +269,19 @@ function KrautUI.judgePutBack(barrel, items)
     return judged
 end
 
--- The cells: the heads' share of a full barrel, cabbage and turnip split by share; what is dragged on packs while
+-- The cells: the heads' share of a full barrel, each kind's pattern by its share; what is dragged on packs while
 -- packing. Under them the stale heads (their kraut will be soft), then once sealed the soft portions left. now: the
 -- hour (the game's when nil).
 function KrautUI.holding(barrel, drop, now)
     local stage = M.barrelStage(barrel)
-    local cabbages, turnips = headsOf(barrel, "cabbage"), headsOf(barrel, "turnip")
-    local heads = cabbages + turnips
+    local counts, parts, heads = {}, {}, 0
+    for _, kind in ipairs(M.KRAUT_KINDS) do
+        counts[kind] = headsOf(barrel, kind)
+        heads = heads + counts[kind]
+        table.insert(parts, { pattern = PATTERNS[kind], weight = counts[kind] })
+    end
     local holding = { kind = "cells", name = getText(KEY .. "InfoContents"), share = cellsShare(heads), colour = LOAD_COLOUR,
-        parts = { { pattern = PATTERNS.cabbage, weight = cabbages }, { pattern = PATTERNS.turnip, weight = turnips } },
+        parts = parts,
         drop = (stage == "Empty" or stage == "Packing" or stage == "Ready" or stage == "Brine") and drop or nil }
     if stage == "Brine" then holding.amount, holding.state = getText(KEY .. "Nothing"), getText(KEY .. "HoldsBrineOnly") return holding end
     if stage == "Empty" or stage == "Packing" then
@@ -280,12 +292,12 @@ function KrautUI.holding(barrel, drop, now)
         holding.amount = say(KEY .. "HoldsHeads", heads)
     end
     if stage == "Ready" then
-        holding.state = say(KEY .. "InfoPortionsValue", cabbages, turnips)
+        holding.state = countsText(counts, "Portions_")
     elseif stage == "Spoiled" then
         holding.state, holding.stateColour = getText(KEY .. "HoldsSpoiled"), { 0.85, 0.4, 0.35 }
         holding.parts, holding.colour = nil, SPOILED_COLOUR
     else
-        holding.state = countsText({ { cabbages, "cabbage" }, { turnips, "turnip" } })
+        holding.state = countsText(counts)
     end
     if stage == "Packing" then
         local stale = M.staleHeads(barrel, now or getGameTime():getWorldAgeHours())

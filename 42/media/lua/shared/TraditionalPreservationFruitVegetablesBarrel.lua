@@ -1,7 +1,7 @@
 -- Traditional Preservation (Fruits and Vegetables) B42: kraut in TP Core's Brine Barrel (BrineBarrel.lua; the barrel
 -- was this mod's Kraut Barrel until 0.0.26: the station, its stages, the press, the starter and the brine tank are
--- Core's now, and this file registers the kraut on it). One batch at a time, of cabbages, turnips or
--- any mix of the two (one ferment, as a real barrel). Heads are packed in (Pack), with apples and carrots if wanted, up
+-- Core's now, and this file registers the kraut on it). One batch at a time, of cabbages, turnips, kale or
+-- any mix of them (one ferment, as a real barrel). Heads are packed in (Pack), with apples and carrots if wanted, up
 -- to one of each per five heads; until it is salted and compressed everything can come back out (Unpack). Salt and
 -- Compress needs at least BARREL_MIN heads, a use of salt per five heads, a cloth, a board and a flat stone: it seals
 -- the barrel and the ferment starts, and nothing more goes in. The ferment runs by the temperature where the barrel stands (Core's
@@ -9,7 +9,7 @@
 -- spoils it: HOT_SOFT_HOURS above HOT_C before it is ready leave it soft (it keeps 2/3 as long), HOT_SPOIL_HOURS
 -- spoil it. The kraut carries no mood of its own: it is a way of keeping cabbage, not a treat (user, 2026-11-18).
 -- Ready kraut stays in the barrel and keeps by place (KEEP_DAYS in an 8 C cellar) and is taken out a portion at a
--- time, one a head (a cabbage's as Sauerkraut, a turnip's as Sauer Turnip), each with its own kind's food and the
+-- time, one a head (a cabbage's as Sauerkraut, a turnip's as Sauer Turnip, a kale's as Sauer Kale), each with its own kind's food and the
 -- apples and carrots shared out over all the heads. The last
 -- portion, or emptying a spoiled barrel, gives the board and stone back (the cloth is used up). Out of the barrel a
 -- portion keeps by vanilla's clock; frozen through (TP Core's Frost, KRAUT_FREEZE_C) it goes soft: the days it has
@@ -59,10 +59,13 @@ M.ROTTEN_BRINE = "RottenKrautBrine"
 M.BRINE_PROCESS = "krautBrine"
 M.BRINE_SPOIL_HOURS = 21 * 24 -- at 20 C: about 3 weeks; about 2 months at 8 C, never frozen
 
-M.KRAUT_KINDS = { "cabbage", "turnip" }
+-- overlay: the shreds an open barrel shows for it (Tiles.OVERLAYS); kale's leaves show as the cabbage's.
+M.KRAUT_KINDS = { "cabbage", "turnip", "kale" }
 M.KRAUTS = {
-    cabbage = { head = "Base.Cabbage", product = "TraditionalPreservationFruitVegetables.Sauerkraut" },
-    turnip = { head = "Base.Turnip", product = "TraditionalPreservationFruitVegetables.SauerTurnip" },
+    cabbage = { head = "Base.Cabbage", product = "TraditionalPreservationFruitVegetables.Sauerkraut", overlay = "cabbage" },
+    turnip = { head = "Base.Turnip", product = "TraditionalPreservationFruitVegetables.SauerTurnip", overlay = "turnip" },
+    -- Fermented greens, as suan cai and takana-zuke are (user, 2026-12-07): a kale a head.
+    kale = { head = "Base.Kale", product = "TraditionalPreservationFruitVegetables.SauerKale", overlay = "cabbage" },
 }
 M.EXTRAS = { apple = "Base.Apple", carrot = "Base.Carrots" }
 M.KRAUT_OF_HEAD = {}
@@ -566,23 +569,29 @@ local function packed(barrel)
     return M.headCount(barrel) + M.extraCount(barrel, "apple") + M.extraCount(barrel, "carrot")
 end
 
--- The overlay an open barrel shows: the shreds at the rim of what is in it, cabbage, turnip or both mixed (packing,
--- or kraut left once unsealed; user, 2026-11-27); nothing when nothing is in it (empty, or brine only). Core draws the
--- cloth, board and stone while the press is on.
+-- The overlay an open barrel shows: the shreds at the rim of what is in it, cabbage (kale too), turnip or both mixed
+-- (packing, or kraut left once unsealed; user, 2026-11-27); nothing when nothing is in it (empty, or brine only). Core
+-- draws the cloth, board and stone while the press is on. count: fn(kind) of what is in it.
 local Tiles = require "TraditionalPreservationFruitVegetables/Tiles"
-local function shredsOf(cabbages, turnips)
-    if cabbages > 0 and turnips > 0 then return Tiles.OVERLAYS.mixed end
-    if cabbages + turnips == 0 then return nil end
-    return Tiles.OVERLAYS[turnips > 0 and "turnip" or "cabbage"]
+local function shredsOf(count)
+    local shown
+    for _, kind in ipairs(M.KRAUT_KINDS) do
+        local overlay = M.KRAUTS[kind].overlay
+        if count(kind) > 0 and overlay ~= shown then
+            if shown then return Tiles.OVERLAYS.mixed end
+            shown = overlay
+        end
+    end
+    return shown and Tiles.OVERLAYS[shown] or nil
 end
 
 local function look(barrel, face)
     local stage = M.barrelStage(barrel)
     local overlay
     if stage == "Packing" or stage == "Spoiled" then
-        overlay = shredsOf(M.headCount(barrel, "cabbage"), M.headCount(barrel, "turnip"))
+        overlay = shredsOf(function(kind) return M.headCount(barrel, kind) end)
     elseif stage == "Ready" then
-        overlay = shredsOf(M.portionsLeft(barrel, "cabbage"), M.portionsLeft(barrel, "turnip"))
+        overlay = shredsOf(function(kind) return M.portionsLeft(barrel, kind) end)
     end
     return overlay and Tiles.PREFIX .. (overlay + face) or nil
 end

@@ -179,6 +179,30 @@ for _ = 1, 19 do M.takePortion(mixed, "cabbage") end
 check("the last of all leaves its 4.5 L of brine", M.takePortion(mixed, "cabbage").last == true and M.barrelStage(mixed) == "Brine"
     and near(M.brineOf(mixed), 4.5))
 
+-- Kale (user, 2026-12-07): a third kind, a kale a head, mixing with the others; it shows as the cabbage's shreds
+local KALE = { hunger = -0.16, calories = 178, carbs = 41.41, proteins = 9.14, lipids = 0.71 }
+local Tiles = require "TraditionalPreservationFruitVegetables/Tiles"
+local kaled = {}
+check("a kale packs as a head; Sauer Kale is its kraut", M.KRAUT_OF_HEAD["Base.Kale"] == "kale"
+    and M.KRAUT_OF_PRODUCT["TraditionalPreservationFruitVegetables.SauerKale"] == "kale")
+for _ = 1, 12 do M.pack(kaled, "kale", 0, KALE) end
+local function shown(barrel) return M.KRAUT_KIND.look(barrel, 0) end
+check("kale alone shows the cabbage's shreds", shown(kaled) == Tiles.PREFIX .. Tiles.OVERLAYS.cabbage)
+for _ = 1, 8 do M.pack(kaled, "cabbage", 0, CABBAGE) end
+check("kale and cabbage: still the cabbage's shreds; 20 heads of the mix are enough", shown(kaled) == Tiles.PREFIX .. Tiles.OVERLAYS.cabbage
+    and M.headCount(kaled) == 20 and M.compressRefusal(kaled, have) == nil)
+M.pack(kaled, "turnip", 0, TURNIP)
+check("a turnip in with them: the mixed shreds", shown(kaled) == Tiles.PREFIX .. Tiles.OVERLAYS.mixed)
+M.compress(kaled, ledger)
+kaled.press = false
+kaled.workHours = M.FERMENT_HOURS
+M.updateBarrel(kaled, ledger, "Sheltered")
+check("ready: 12 Sauer Kale, 8 Sauerkraut, 1 Sauer Turnip", M.portionsLeft(kaled, "kale") == 12
+    and M.portionsLeft(kaled, "cabbage") == 8 and M.portionsLeft(kaled, "turnip") == 1)
+local kaleOut = M.takePortion(kaled, "kale")
+check("a kale portion: a kale's food", kaleOut.kind == "kale" and near(kaleOut.portion.calories, 178)
+    and near(kaleOut.portion.hunger, -0.16))
+
 -- Stale heads make soft kraut, head by head (user, 2026-11-22): 4 of 20 cabbages stale at sealing (one went stale
 -- while the barrel stood packed), 10 fresh turnips; the soft ones of a kind come out first, further on.
 local staled = {}

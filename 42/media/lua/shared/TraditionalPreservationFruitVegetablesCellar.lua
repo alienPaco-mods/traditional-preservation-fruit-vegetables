@@ -1,5 +1,5 @@
 -- Traditional Preservation (Fruits and Vegetables) B42: the root cellar. Vanilla vegetables keep by place on TP Core's
--- PlaceKeeping, as butter and Potted Meat do: every Potato, Turnip, Sugar Beet, Carrot, Cabbage, Leek, Garlic, Onion,
+-- PlaceKeeping, as butter and Potted Meat do: every Potato, Turnip, Sugar Beet, Carrot, Cabbage, Leek, Kale, Garlic, Onion,
 -- Sweet Potato and Pumpkin, found or grown. Each crop has its days fresh at four temperatures (a warm room 22 C, a cool
 -- room 15 C, a basement about 8 C, a fridge's 4 C); vanilla's own days are the warm room's (a cabbage's 7, not
 -- vanilla's 2), and no place keeps worse than vanilla does (a powered fridge never worse than vanilla's fridge at its
@@ -42,6 +42,9 @@ M.CROPS = {
     cabbage = { fullType = "Base.Cabbage", vanilla = 2, days = { 90, 90, 14, 7 }, freezeC = -3 },
     -- A leek stands in the field all winter.
     leek = { fullType = "Base.Leek", vanilla = 5, days = { 60, 60, 10, 5 }, freezeC = -10 },
+    -- Kale wilts in days warm and keeps 10 to 14 near 0 C in damp air; its 4 C is vanilla's fridge floor (15). As
+    -- hardy as a leek in frost (user, 2026-12-07).
+    kale = { fullType = "Base.Kale", vanilla = 3, days = { 15, 10, 5, 3 }, freezeC = -10 },
     -- Cured garlic sprouts at 4 to 10 C and moulds in a fridge's damp (vanilla's fridge floor, 70), but near 0 C and
     -- dry, a winter attic, it keeps longest (curedAtZero: days at 0 C, a point below the 4 C one).
     garlic = { fullType = "Base.Garlic", vanilla = 14, days = { 70, 30, 28, 14 }, cure = "dry",
@@ -117,7 +120,7 @@ end
 -- M.STALE_SHARE); only frost stops them. In place of vanilla's rotten day (user, session 78: realism the goal, vanilla's
 -- 280 for a potato left a cellar's potato stale for years). How long each goes off once its storage life is over:
 -- sprouting and softening, shrivelling, rot spreading (my estimates, by the commercial storage tables' descriptions).
-M.STALE_DAYS = { potato = 45, turnip = 30, sugarBeet = 30, carrots = 21, cabbage = 21, leek = 10, garlic = 30, onion = 21,
+M.STALE_DAYS = { potato = 45, turnip = 30, sugarBeet = 30, carrots = 21, cabbage = 21, leek = 10, kale = 4, garlic = 30, onion = 21,
     sweetPotato = 14, pumpkin = 14 }
 -- The share of a place's slowing that still holds once stale: 0, none (user, session 78: at half, a cellar potato
 -- still ended near vanilla's 280).
@@ -204,7 +207,7 @@ M.STORAGE_BONUS = {
     -- Carrots, beets and leeks were kept in damp sand, not dry hay: no bonus for them in hay; the sand crate is theirs,
     -- and turnips' too (they were kept either way) (user, 2026-11-18).
     -- Packed in hay, a short frost doesn't get through: half its hours count (user, session 76).
-    hayCrate = { cure = { warm = 1.5, hot = 1.5 }, keep = { all = 0.75, garlic = 1, onion = 1, carrots = 1, sugarBeet = 1, leek = 1 },
+    hayCrate = { cure = { warm = 1.5, hot = 1.5 }, keep = { all = 0.75, garlic = 1, onion = 1, carrots = 1, sugarBeet = 1, leek = 1, kale = 1 },
         frost = 0.5 },
     sandCrate = { keep = { carrots = 0.75, sugarBeet = 0.75, leek = 0.75, turnip = 0.75 } },
 }

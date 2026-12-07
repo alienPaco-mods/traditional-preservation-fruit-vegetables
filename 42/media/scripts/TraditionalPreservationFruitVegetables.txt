@@ -45,6 +45,28 @@ module TraditionalPreservationFruitVegetables
         Tooltip = Tooltip_TraditionalPreservationFruitVegetables_Kraut,
     }
 
+    /* Kale fermented in the barrel (user, 2026-12-07): vanilla Kale's numbers and evolved recipes, eaten as it is. */
+    item SauerKale
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Icon = SauerKale,
+        Weight = 0.2,
+        HungerChange = -16.0,
+        DaysFresh = 14,
+        DaysTotallyRotten = 28,
+        EvolvedRecipe = Pizza:8;Omelette:8;Soup:8;Stew:8;Pie:8;Stir fry:8;Salad:8;Rice:8;Pasta:8;Sandwich:8;Burger:8,
+        ThirstChange = -10.0,
+        FoodType = Greens,
+        Carbohydrates = 41.41,
+        Proteins = 9.14,
+        Lipids = 0.71,
+        Calories = 178.0,
+        StaticModel = Kale,
+        WorldStaticModel = Kale,
+        Tooltip = Tooltip_TraditionalPreservationFruitVegetables_Kraut,
+    }
+
     /* Garlic or onions plaited by their own dry stalks (Braid, from the bulbs' right-click menu): only lighter to
        carry. Only its own bulbs go in (acceptBraid); they keep and cure inside as loose ones do, on a Drying Pole too.
        Unbraid gives them back. */

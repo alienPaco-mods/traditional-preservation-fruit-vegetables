@@ -40,7 +40,7 @@ The cellar needs nothing built: the cellar is the place.
 | Hang garlic and onions two weeks in moving air | A porch roof, or a room with a window open | **Cured** garlic and onions |
 | Carry roots and cabbages down to a **basement** | | Months of keeping in place of days |
 | Build a **Brine Barrel** where it will stay | See chapter 3 | The barrel |
-| **Pack Cabbage**, **Pack Turnip** | 20 to 60 heads, any mix | A packed barrel |
+| **Pack Cabbage**, **Pack Turnip**, **Pack Kale** | 20 to 60 heads, any mix | A packed barrel |
 | **Salt and Compress** | A use of salt per 5 heads, a cloth, a plank, a flat stone | It starts to sour |
 | Wait | About 4 weeks at 18 C | **Sauerkraut**, a portion a head |
 
@@ -62,7 +62,7 @@ Hammer and saw are kept. Each storage takes only the crops it helps and adds to 
 
 ## 4. The Root Cellar
 
-Ten vanilla vegetables, found or grown, keep by the temperature of where they lie. Their **days fresh**:
+Eleven vanilla vegetables, found or grown, keep by the temperature of where they lie. Their **days fresh**:
 
 | Vegetable | Warm room, 22 C | Cool room, 15 C | Basement, 8 C | Powered fridge, 4 C | Vanilla |
 |---|---|---|---|---|---|
@@ -73,6 +73,7 @@ Ten vanilla vegetables, found or grown, keep by the temperature of where they li
 | Carrots | 6 | 14 | 120 | 120 | 6 |
 | Cabbage | 7 | 14 | 90 | 90 | 2 |
 | Leek | 5 | 10 | 60 | 60 | 5 |
+| Kale | 3 | 5 | 10 | 15 | 3 |
 | Garlic, Onion | 14 | 28 | 30 | 70 | 14 |
 | Garlic, Onion, cured | 90 | **180** | 60 | Onion 180, garlic 70 | |
 | Sweet Potato | 28 | 120 | 30 | 30 | 28 |
@@ -83,7 +84,7 @@ Ten vanilla vegetables, found or grown, keep by the temperature of where they li
 - **Never worse than vanilla.** Warmer than 22 C counts as 22 C, colder than 4 C as 4 C, until it freezes.
 - **Garlic and onions hate the damp** of a basement, and garlic sprouts in a fridge. Cured garlic keeps best in a dry room at 0 C: 210 days.
 - **Sweet potatoes and pumpkins hate the cold.** Below about 10 C they chill.
-- **Cold buys the fresh days only.** Once stale, a vegetable rots in its own days whatever the temperature: potato 45, turnip, sugar beet and garlic 30, carrots, cabbage and onion 21, sweet potato and pumpkin 14, leek 10.
+- **Cold buys the fresh days only.** Once stale, a vegetable rots in its own days whatever the temperature: potato 45, turnip, sugar beet and garlic 30, carrots, cabbage and onion 21, sweet potato and pumpkin 14, leek 10, kale 4.
 - **Hover a vegetable** to read how long it keeps where it lies and how its cure is going.
 
 > *Margin note:* a root cellar works because the ground keeps its own season. A few feet down the soil barely feels a cold snap or a heat wave; it follows the average of the past month or so.
@@ -100,7 +101,7 @@ Each crop freezes at its own point, and **12 hours of frost ruin it**. An hour c
 | Carrots, Sugar Beet, Turnip | -1.5 C |
 | Cabbage | -3 C |
 | Garlic, Onion, and their braids | -3.5 C |
-| Leek | -10 C |
+| Leek, Kale | -10 C |
 
 - **Never freezes:** a basement, a powered fridge, and within 2 tiles of a lit fire or banked embers while its wood lasts.
 - **An unheated house freezes:** November for potatoes, December for most crops.
@@ -157,23 +158,23 @@ No basement? Heap the roots outside under straw and earth, as farms did for cent
 
 ## 8. Sauerkraut
 
-Cabbages and turnips salted and pressed under a stone until their own juice rises over them, in Core's **Brine Barrel**.
+Cabbages, turnips and kale salted and pressed under a stone until their own juice rises over them, in Core's **Brine Barrel**.
 
 | The kraut barrel | |
 |---|---|
-| Heads | 20 to 60, cabbages and turnips in any mix. Rotten ones won't do |
+| Heads | 20 to 60, cabbages, turnips and kale in any mix. Rotten ones won't do |
 | Extras | **Add Apple**, **Add Carrot**: up to one of each for every 5 heads |
 | To seal | A use of salt per 5 heads, a cloth (ripped sheet, burlap or cheesecloth), a plank, a flat stone |
-| Gives | One portion a head: **Sauerkraut** from a cabbage, **Sauer Turnip** from a turnip |
+| Gives | One portion a head: **Sauerkraut** from a cabbage, **Sauer Turnip** from a turnip, **Sauer Kale** from a kale |
 | Stale heads | Each makes a **soft** portion: it keeps two thirds as long and is taken first |
 | Pick up | Only empty and drained. Choose its place before you pack it |
 
 **To make a barrel of kraut**
-1. **Pack Cabbage**, **Pack Turnip**: **All** or **One**. Until it is sealed, **Unpack the Barrel** gives everything back, and the heads age as if lying out.
+1. **Pack Cabbage**, **Pack Turnip**, **Pack Kale**: **All** or **One**. Until it is sealed, **Unpack the Barrel** gives everything back, and the heads age as if lying out.
 2. **Salt and Compress**. Nothing goes in or comes out until it is ready.
 3. Wait. **Brine Barrel Info** shows the stage, the speed and the hours too warm.
 4. **Unseal** when it reads **Ready**: the plank and stone come back, the cloth is used up.
-5. **Take Sauerkraut**, **Take Sauer Turnip**. What is left keeps under the brine.
+5. **Take Sauerkraut**, **Take Sauer Turnip**, **Take Sauer Kale**. What is left keeps under the brine.
 
 | The barrel stands at | Ready in |
 |---|---|
@@ -277,7 +278,7 @@ Everything here goes by the temperature of the place it is in. The places themse
 ## 12. Tips and Troubleshooting
 
 - **Cure potatoes in a mild room first**, then carry them down.
-- **Everything down before the first hard frost**, or by the fire. Leeks can stay.
+- **Everything down before the first hard frost**, or by the fire. Leeks and kale can stay.
 - **Pack fresh heads.** A wilted cabbage makes soft kraut.
 - **Keep a litre of brine** from each barrel for the next.
 

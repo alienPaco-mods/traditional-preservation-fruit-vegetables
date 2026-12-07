@@ -8,7 +8,7 @@ packed, or kraut left once it is unsealed, drawn to the barrel's shape (imported
 mod's own. Then the storages and the clamp.
 
 Usage: python3 tools/build_tileset.py [game folder]
-Needs Pillow, and the game's UI2.pack for the item icons (vanilla's Cabbage and Turnip, recoloured). Deterministic: a rerun with no change gives byte-identical files.
+Needs Pillow, and the game's UI2.pack for the item icons (vanilla's Cabbage, Turnip and Kale, recoloured). Deterministic: a rerun with no change gives byte-identical files.
 """
 import math
 import os
@@ -532,8 +532,10 @@ def paint_braid_icon(kind):
     return layer.resize((size, size), Image.LANCZOS)
 
 
-# Item icons: vanilla's own, repainted the pale straw of fermented kraut, keeping their light and dark.
-ICONS = [("Sauerkraut", "Item_Cabbage", (222, 210, 150)), ("SauerTurnip", "Item_Turnip", (232, 220, 170))]
+# Item icons: vanilla's own, repainted the pale straw of fermented kraut, keeping their light and dark; fermented kale
+# goes olive (art/sauer_kale_mock.png A, user 2026-12-07).
+ICONS = [("Sauerkraut", "Item_Cabbage", (222, 210, 150)), ("SauerTurnip", "Item_Turnip", (232, 220, 170)),
+         ("SauerKale", "Item_Kale", (150, 150, 86))]
 
 
 def write_icons(folder, game):
@@ -591,7 +593,7 @@ def main():
     pzart.write_tiles(media / f"{NAME}.tiles", [(TILESET, COLUMNS, ROWS)], TILE_PROPS)
     write_depth(media.parent.parent / "common" / "media" / "depthmaps" / f"DEPTH_{TILESET}.png", tiles)
     # The mod list shows TP Core's barrel weighed down, as before it moved.
-    icon, weighted = barrel_art.barrel_tiles(0)
+    icon, weighted, _ = barrel_art.barrel_tiles(0)
     icon.alpha_composite(weighted)
     for name, key in (("DryingPole", "pole"), ("HayCrate", "hayCrate"), ("SandCrate", "sandCrate")):
         storage = STORAGES[key]

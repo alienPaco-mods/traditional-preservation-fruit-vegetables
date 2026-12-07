@@ -12,7 +12,7 @@ local M = TraditionalPreservationFruitVegetables
 local Weather = require "TraditionalPreservationCore/Weather"
 local Frost = require "TraditionalPreservationCore/Frost"
 -- Vanilla's DaysTotallyRotten (42.22), which frost moves a crop towards.
-local ROTTEN = { potato = 280, turnip = 280, sugarBeet = 6, carrots = 8, cabbage = 4, leek = 8, garlic = 28, onion = 28,
+local ROTTEN = { potato = 280, turnip = 280, sugarBeet = 6, carrots = 8, cabbage = 4, leek = 8, kale = 5, garlic = 28, onion = 28,
     sweetPotato = 280, pumpkin = 28 }
 
 local MONTHS = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" }

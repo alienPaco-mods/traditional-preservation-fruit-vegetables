@@ -22,7 +22,7 @@ function TPFV.help()
     say("TPFV.frost(hours)     freeze every kept vegetable near you for hours (default 3): 12 h ruins one; 6 h makes kraut soft")
     say("TPFV.clamp()          the nearest clamp (within 5 tiles): earthed or not, its place and temperature, what it holds, sweating")
     say("TPFV.earth(on)        earth the nearest clamp up (true, the default) or take the soil down (false), at once")
-    say("TPFV.give(name, n)    spawn n of a vegetable (potato, cabbage...), sauerkraut, sauerTurnip, krautBrine, garlicBraid or onionBraid. TPFV.give() lists them")
+    say("TPFV.give(name, n)    spawn n of a vegetable (potato, cabbage...), sauerkraut, sauerTurnip, sauerKale, krautBrine, garlicBraid or onionBraid. TPFV.give() lists them")
     say("TPFV.kit(kind)        the things a test of kind needs; TPFV.kit(\"?\") lists the kinds")
     say("Weather, game speed and the Stone Hearth's commands are TP Core's: TPC.help()")
 end
@@ -62,16 +62,17 @@ function TPFV.barrel()
     if not station then return say("No kraut barrel loaded.") end
     local barrel = TraditionalPreservationFruitVegetablesWorld.updateBarrel(station)
     local status = M.barrelStatus(barrel, M.getLedger(), barrel.place)
-    say(string.format("%s: %d cabbages, %d turnips, apples %d, carrots %d", status.stage, M.headCount(barrel, "cabbage"), M.headCount(barrel, "turnip"),
-        barrel.apples or M.extraCount(barrel, "apple"), barrel.carrots or M.extraCount(barrel, "carrot")))
+    say(string.format("%s: %d cabbages, %d turnips, %d kale, apples %d, carrots %d", status.stage, M.headCount(barrel, "cabbage"),
+        M.headCount(barrel, "turnip"), M.headCount(barrel, "kale"), barrel.apples or M.extraCount(barrel, "apple"),
+        barrel.carrots or M.extraCount(barrel, "carrot")))
     say(string.format("%s at %.1f C, progress %.0f%%, rate %.2f, %s", tostring(status.place), status.temperature,
         (status.progress or 0) * 100, status.rate or 0,
         status.hoursLeft and string.format("%.0f h to ready", status.hoursLeft)
         or status.daysLeft and string.format("keeps %.0f more days", status.daysLeft) or ""))
     if status.hotHours then say(string.format("%.0f h above %d C (soft at %d, spoiled at %d)", status.hotHours, M.HOT_C, M.HOT_SOFT_HOURS, M.HOT_SPOIL_HOURS)) end
     if barrel.portions then
-        say(string.format("%d Sauerkraut and %d Sauer Turnip left, soft: %s", M.portionsLeft(barrel, "cabbage"),
-            M.portionsLeft(barrel, "turnip"), tostring(barrel.soft == true)))
+        say(string.format("%d Sauerkraut, %d Sauer Turnip and %d Sauer Kale left, soft: %s", M.portionsLeft(barrel, "cabbage"),
+            M.portionsLeft(barrel, "turnip"), M.portionsLeft(barrel, "kale"), tostring(barrel.soft == true)))
     end
 end
 
@@ -233,7 +234,7 @@ function TPFV.earth(on)
     TPFV.clamp()
 end
 
-local GIVES = { sauerkraut = M.KRAUTS.cabbage.product, sauerTurnip = M.KRAUTS.turnip.product,
+local GIVES = { sauerkraut = M.KRAUTS.cabbage.product, sauerTurnip = M.KRAUTS.turnip.product, sauerKale = M.KRAUTS.kale.product,
     garlicBraid = M.BRAIDS.garlic.braid, onionBraid = M.BRAIDS.onion.braid,
     pasteCrock = M.CROCK, pasteCrockSealed = M.CROCK_SEALED, tomatoPaste = M.PASTE_PORTION }
 for name, crop in pairs(M.CROPS) do GIVES[name] = crop.fullType end
@@ -269,7 +270,7 @@ end
 local KITS = {
     barrel = {
         about = "a hammer, a saw, 6 planks, 10 nails and 4 twine to build the Brine Barrel (Woodwork 3); 30 cabbages, "
-            .. "6 apples, 6 carrots, 30 turnips, 2 salt shakers, a ripped sheet, a plank and a flat stone to fill, salt and compress it; "
+            .. "6 apples, 6 carrots, 30 turnips, 20 kale, 2 salt shakers, a ripped sheet, a plank and a flat stone to fill, salt and compress it; "
             .. "a jar of kraut brine for its starter, 4 empty jars and a bucket to draw and drain brine into",
         give = function(inventory)
             add(inventory, "Base.Hammer")
@@ -281,6 +282,7 @@ local KITS = {
             add(inventory, "Base.Apple", 6)
             add(inventory, "Base.Carrots", 6)
             add(inventory, "Base.Turnip", 30)
+            add(inventory, "Base.Kale", 20)
             add(inventory, "Base.Salt", 2)
             add(inventory, "Base.RippedSheets")
             add(inventory, M.STONE)

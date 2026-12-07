@@ -39,6 +39,10 @@ check("a cabbage: 7 days warm (vanilla's 2, user 2026-11-18), 14 cool, 90 in a b
 check("carrots and sugar beets 120 in a basement, turnips too",
     near(M.daysFresh(CROPS.carrots, 8), 120) and near(M.daysFresh(CROPS.sugarBeet, 8), 120) and near(M.daysFresh(CROPS.turnip, 8), 120))
 check("a leek 60 in a basement", near(M.daysFresh(CROPS.leek, 8), 60))
+check("kale (user, 2026-12-07): 3 days warm (vanilla's), 5 cool, 10 in a basement, 15 in a fridge (vanilla's fridge floor), "
+    .. "stale 4 days, frost at -10 C as a leek", near(M.daysFresh(CROPS.kale, 22), 3) and near(M.daysFresh(CROPS.kale, 15), 5)
+    and near(M.daysFresh(CROPS.kale, 8), 10) and near(M.daysFresh(CROPS.kale, 4), 15) and M.STALE_DAYS.kale == 4
+    and CROPS.kale.freezeC == -10)
 check("garlic and onions: a basement is too damp, 30 days, about a cool room's",
     near(M.daysFresh(CROPS.garlic, 8), 30) and near(M.daysFresh(CROPS.onion, 15), 28))
 check("cured potatoes 210 in a basement", near(M.daysFresh(CROPS.potato, 8, true), 210))
@@ -213,10 +217,11 @@ check("the sand crate takes carrots, sugar beets, leeks and turnips, nothing els
     takes("sandCrate", "Base.Carrots") and takes("sandCrate", "Base.SugarBeet") and takes("sandCrate", "Base.Leek")
     and takes("sandCrate", "Base.Turnip") and not takes("sandCrate", "Base.Potato") and not takes("sandCrate", "Base.Garlic")
     and not takes("sandCrate", "Base.Apple"))
-check("the hay crate takes potatoes, turnips, cabbages, sweet potatoes and pumpkins; no carrots, beets, leeks, garlic or onions",
+check("the hay crate takes potatoes, turnips, cabbages, sweet potatoes and pumpkins; no carrots, beets, leeks, kale, garlic or onions",
     takes("hayCrate", "Base.Potato") and takes("hayCrate", "Base.Turnip") and takes("hayCrate", "Base.Cabbage")
     and takes("hayCrate", "Base.SweetPotato") and takes("hayCrate", "Base.Pumpkin") and not takes("hayCrate", "Base.Carrots")
-    and not takes("hayCrate", "Base.SugarBeet") and not takes("hayCrate", "Base.Leek") and not takes("hayCrate", "Base.Onion"))
+    and not takes("hayCrate", "Base.SugarBeet") and not takes("hayCrate", "Base.Leek") and not takes("hayCrate", "Base.Onion")
+    and not takes("hayCrate", "Base.Kale") and not takes("sandCrate", "Base.Kale"))
 check("the pole takes garlic, onions and their braids, nothing else",
     takes("pole", "Base.Garlic") and takes("pole", "Base.Onion") and takes("pole", M.BRAIDS.garlic.braid)
     and takes("pole", M.BRAIDS.onion.braid) and not takes("pole", "Base.Potato"))

@@ -5,7 +5,7 @@ potatoes, garlic, onions, sweet potatoes and pumpkins cure), **three storages** 
 
 ## The root cellar
 
-Every vanilla **Potato, Turnip, Sugar Beet, Carrot, Cabbage, Leek, Garlic, Onion, Sweet Potato and Pumpkin**, found or grown, keeps by the
+Every vanilla **Potato, Turnip, Sugar Beet, Carrot, Cabbage, Leek, Kale, Garlic, Onion, Sweet Potato and Pumpkin**, found or grown, keeps by the
 temperature of where it is (TP Core's `PlaceKeeping` and its places, as Fish & Meat's Potted Meat and Dairy's butter).
 There is no station: a basement is the cellar. A vegetable's tooltip says how long it keeps where it is and how fast
 it ages there (TP Core's keeping lines; sandbox *Keeping in item tooltips*), then, in a storage, its factors (*In the
@@ -22,6 +22,7 @@ Days fresh at a temperature. The warm room is vanilla's days, except a cabbage's
 | Carrots | 6 | 14 | 120 | 120 | 6 |
 | Cabbage | 7 | 14 | 90 | 90 | 2 |
 | Leek | 5 | 10 | 60 | 60 | 5 |
+| Kale | 3 | 5 | 10 | 15 (vanilla's fridge floor) | 3 |
 | Garlic, Onion | 14 | 28 | 30 (too damp) | 70 | 14 |
 | Garlic, Onion cured | 90 | 180 | 60 | onion 180, garlic 70 (it sprouts); garlic 210 at 0 C (an unheated room in winter) | |
 | Sweet Potato | 28 | 120 | 30 (chilled) | 30 (chilled) | 28 |
@@ -38,7 +39,7 @@ Days fresh at a temperature. The warm room is vanilla's days, except a cabbage's
   goes off in its own days at a day a day whatever the temperature (`M.STALE_DAYS`, TP Core's PlaceKeeping
   `staleShare`, `M.STALE_SHARE` 0); only frost and a storage change that (the pole, a crate: air round each bulb, or
   packing that keeps one rotting root from spreading to the next, so its keeping factor counts on the stale days too): potato 45, turnip, sugar beet, garlic 30, carrots, cabbage, onion 21,
-  leek 10, sweet potato, pumpkin 14. That replaces vanilla's rotten day (a potato's 280 left a cellar potato stale
+  leek 10, sweet potato, pumpkin 14, kale 4. That replaces vanilla's rotten day (a potato's 280 left a cellar potato stale
   for years): a potato rots 73 days after it is new in a warm room, 195 in a basement (cured 255).
 - Where it is goes by Core's places: a shut room is the 3-day mean, warmer in winter and stuffy in summer, an aired
   room (a window open) the day's mean (both 22 C with the grid on), a basement the ground's 30-day mean a month behind
@@ -64,12 +65,12 @@ Days fresh at a temperature. The warm room is vanilla's days, except a cabbage's
 - **Frost** (`M.FROST_RUIN_HOURS`, TP Core's Frost): each crop freezes at its own point, and every hour at or below it,
   by Core's place temperature, moves it 1/12 of the way to rotten (its fresh days plus its stale days), so 12 hours ruin it;
   never past rotten. Potato, sweet potato, pumpkin -1 C; carrots, sugar beet, turnip -1.5 C; cabbage -3 C; garlic and
-  onion -3.5 C (braids too: the bulbs inside freeze); leek -10 C. A basement never freezes, nor a place by a lit fire
+  onion -3.5 C (braids too: the bulbs inside freeze); leek and kale -10 C. A basement never freezes, nor a place by a lit fire
   or banked embers while the noted fuel lasts; a powered fridge never, a powered freezer keeps vanilla's rules; a
   Vegetable Crate (Hay) counts half the hours. Loot too, from its first look (vanilla has already aged it from the
   apocalypse). An hour costs a potato about 6 days of its life, a carrot about 2.
-  In an unheated house that means November for potatoes and December for most crops; a leek lasts the winter
-  everywhere but the open.
+  In an unheated house that means November for potatoes and December for most crops; a leek or kale lasts the
+  winter everywhere but the open.
 - Cooked or burnt vegetables go by vanilla's clock. The sandbox's *Vegetables keep by place* (on) turns it all off,
   frost too; *Vegetables freeze* (on) turns off only the frost.
 - The item stays vanilla's: its clock is modData (`tpfvKeep`, or `tpfvKeepCured` once it keeps by the cured days),
@@ -155,16 +156,16 @@ ledger, the portions; `client/...KrautUI.lua`: its menu rows, its cells, band an
 Core with `BrineBarrelUI.words`). No crafting window: the batch is Lua state in the barrel's movableData
 (`tpBrineBarrel`, Core's), worked from its right-click menu, and the **Brine Barrel Info** window (TP Core's InfoWindow, from the menu) shows
 it, as the Salting Tub: a state band, the place (with the speed and the hours too warm while it sours), the
-heads as cells in the cabbage and turnip patterns (`TPCell_Cabbage.png`, `TPCell_Turnip.png`), what is dragged onto
+heads as cells in the cabbage, turnip and kale patterns (`TPCell_Cabbage.png`, `TPCell_Turnip.png`, `TPCell_Kale.png`), what is dragged onto
 them packs, and the buttons by stage (Salt and Compress, Unpack; a Take button a kraut opening One / All; Empty). A barrel with anything in it can't be picked up: build or put it
 down where it will sour and keep.
 
 | Stage | What you do | What happens |
 |---|---|---|
-| Empty, Packing | **Pack Cabbage / Pack Turnip** (All with the number held, then One), **Add Apple / Add Carrot** (up to one each per 5 heads). **Unpack the Barrel** gives everything back. Until it is sealed, packed pieces age as if lying out (vanilla's pace), so an unsealed barrel is no cold store | Cabbages and turnips in any mix, 20 to 60 heads, one ferment. Each piece keeps its age and food. Cooking xp 1 a piece, paid at Salt and Compress |
+| Empty, Packing | **Pack Cabbage / Pack Turnip / Pack Kale** (All with the number held, then One), **Add Apple / Add Carrot** (up to one each per 5 heads). **Unpack the Barrel** gives everything back. Until it is sealed, packed pieces age as if lying out (vanilla's pace), so an unsealed barrel is no cold store | Cabbages, turnips and kale in any mix, 20 to 60 heads (a kale counts as a head), one ferment. Each piece keeps its age and food. Cooking xp 1 a piece, paid at Salt and Compress |
 | Salt and Compress | **Salt and Compress**: a use of salt per 5 heads (TP Core's `Uses`, so Salt's empty shakers come back), a cloth (Ripped Sheets, Burlap, Cheesecloth), a Plank and a Flat Stone. Cooking xp 10 | Sealed: nothing more goes in, nothing comes out until it is ready |
 | Fermenting | Wait | By the temperature where the barrel stands (Core's places, by a fire too): 28 days at 18 C (sandbox *Kraut ferment*), 120 at 4, 60 at 8, 40 at 13, 21 at 21, 16 at 24, warmer no faster, slower still towards **0 C, where it stops** (user: winter kraut sours slowly in the cold). A head already stale at Salt and Compress makes a soft portion, head by head (user, 2026-11-22: wilted cabbage gives a poor brine): it keeps in the barrel as a soft batch does and the soft ones of a kind are taken first; the window shows the stale heads under the cells while packing (and a drag says so), then the soft portions left (`M.staleHeads`, `M.softLeft`, `barrel.softHeads`). Hours above 27 C count: 48 make it soft (it keeps 2/3 as long), 120 spoil it |
-| Ready | **Take Sauerkraut / Take Sauer Turnip** (All, One), a row for each kind left | It keeps in the barrel by place, 180 days at 8 C (4 C 240, 15 C 90, 22 C 30, frozen stops). One portion a head, as its kind (a cabbage as Sauerkraut, a turnip as Sauer Turnip): its own kind's food, plus the apples and carrots shared out over every head, no mood (the kraut is a way of keeping cabbage, not a treat); out of the barrel 14 / 28 days (frozen through at -3 C, 6 h, it goes soft: the days it has left count 2/3), starting as far into them as the barrel is into its 180. The plank and stone stay on until **Unseal** gives them back (the cloth is used up; Unseal is offered once it is ready, spoiled or down to brine, never mid-ferment; a barrel with them on is shut: nothing comes out or goes in until it is unsealed, and it stays put) |
+| Ready | **Take Sauerkraut / Take Sauer Turnip / Take Sauer Kale** (All, One), a row for each kind left | It keeps in the barrel by place, 180 days at 8 C (4 C 240, 15 C 90, 22 C 30, frozen stops). One portion a head, as its kind (a cabbage as Sauerkraut, a turnip as Sauer Turnip, a kale as Sauer Kale): its own kind's food, plus the apples and carrots shared out over every head, no mood (the kraut is a way of keeping cabbage, not a treat); out of the barrel 14 / 28 days (frozen through at -3 C, 6 h, it goes soft: the days it has left count 2/3), starting as far into them as the barrel is into its 180. The plank and stone stay on until **Unseal** gives them back (the cloth is used up; Unseal is offered once it is ready, spoiled or down to brine, never mid-ferment; a barrel with them on is shut: nothing comes out or goes in until it is unsealed, and it stays put) |
 | Spoiled | **Empty the Spoiled Barrel**, then **Unseal** | Unseal gives the plank and stone back |
 
 **The brine** (art/kraut_brine_mock.png): Salt and Compress makes **0.15 L of brine a head** (a brine tank in the
@@ -178,8 +179,10 @@ when poured. **Back-slopping**: an **Add Starter** slot while packing takes 1 L 
 into a carried container with room); it is used at Salt and Compress and the batch sours **25% faster** (sandbox
 *Kraut starter bonus*).
 
-Items: `Sauerkraut` and `SauerTurnip`, vanilla Cabbage and Turnip values in the script (each portion's are set from
-its batch), icons recoloured from vanilla's. `luajit tools/kraut_report.lua` prints, for a barrel salted and compressed on the
+Items: `Sauerkraut`, `SauerTurnip` and `SauerKale`, vanilla Cabbage, Turnip and Kale values in the script (each
+portion's are set from its batch), icons recoloured from vanilla's (kale's olive). The barrel shows kale as the
+cabbage's shreds (no tile of its own), and the cells draw it in `TPCell_Kale.png`.
+`luajit tools/kraut_report.lua` prints, for a barrel salted and compressed on the
 first of each month, the days to ready by place and the days it keeps after (golden-checked). It shows the cold:
 sealed in a basement in October, November or December a barrel is ready in about 47, 60 or 83 days; in an unheated
 room (about 0 C in a Kentucky winter) it mostly waits for spring.

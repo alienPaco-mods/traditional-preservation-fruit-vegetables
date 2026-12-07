@@ -296,7 +296,7 @@ end
 local judged = KrautUI.judgeDrop(heads(4), { piece("Base.Apple"), piece("Base.Turnip"), piece("Base.Cabbage"), piece("Base.Steak") })
 check("a drag packs heads first, so their room lets an apple in; a steak is refused", #judged.take == 3
     and judged.take[3]:getFullType() == "Base.Apple" and judged.lines[1] == "Pack 3 in the barrel"
-    and judged.refused == "Only cabbages, turnips, apples and carrots go in.")
+    and judged.refused == "Only cabbages, turnips, kale, apples and carrots go in.")
 judged = KrautUI.judgeDrop(heads(4), { piece("Base.Cabbage", false, 9), piece("Base.Cabbage", false, 9), piece("Base.Cabbage") })
 check("stale heads in a drag say their kraut will be soft", #judged.take == 3 and judged.lines[2] == "2 stale: their kraut will be soft")
 local packing = heads(20)
@@ -329,6 +329,13 @@ check("a kind at none is left out", KrautUI.holding(heads(20, "turnip"), {}).sta
 local ready = { stage = "Ready", portions = { cabbage = 22, turnip = 10 }, headCounts = { cabbage = 30, turnip = 10 }, press = false }
 held = KrautUI.holding(ready, {})
 check("ready: the portions left", held.amount == "32 portions" and held.state == "22 Sauerkraut, 10 Sauer Turnip" and held.under == nil)
+local kaleReady = { stage = "Ready", portions = { cabbage = 8, kale = 12 }, headCounts = { cabbage = 8, kale = 12 }, press = false }
+held = KrautUI.holding(kaleReady, {})
+check("ready with kale: Sauer Kale named, a kind at none left out, kale in its own pattern",
+    held.state == "8 Sauerkraut, 12 Sauer Kale" and held.parts[3].weight == 12 and held.parts[3].pattern:find("TPCell_Kale", 1, true) ~= nil)
+check("packing kale: counted as kale", KrautUI.holding(heads(21, "kale"), {}).state == "21 kale")
+judged = KrautUI.judgeDrop(heads(4), { piece("Base.Kale"), piece("Base.Kale"), piece("Base.Cabbage") })
+check("kale dragged packs, in the kale pattern when most are kale", #judged.take == 3 and judged.pattern:find("TPCell_Kale", 1, true) ~= nil)
 ready.apples, ready.carrots = 2, 0
 check("ready: still shows what it was spiked with, a kind at none left out", #KrautUI.holding(ready, {}).counts == 1
     and KrautUI.holding(ready, {}).counts[1][2] == 2)

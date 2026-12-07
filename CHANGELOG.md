@@ -1,5 +1,22 @@
 # Changelog: Traditional Preservation (Fruits and Vegetables)
 
+## 0.0.28
+- **Kale** (user, 2026-12-07; ROADMAP section 8, Phase 6; mock `art/sauer_kale_mock.png`, A):
+  - **In the root cellar**: kale keeps by place as the other crops do, 3 days in a warm room (vanilla's), 5 in a cool
+    one, 10 in a basement, 15 in a fridge (vanilla's fridge floor); 4 days stale to rotten; it freezes at -10 C, as a
+    leek. The crates and the clamp don't take it.
+  - **In the Brine Barrel**: **Pack Kale** beside Pack Cabbage and Pack Turnip, a kale a head in the same 20 to 60 of
+    any mix, one ferment; each comes out as **Sauer Kale** (vanilla Kale's food and evolved recipes, no mood, 14 / 28
+    days out of the brine), put back as the others. Its icon is vanilla's Kale in olive; its cells `TPCell_Kale.png`
+    (Core's `tools/cell_patterns.py`); the open barrel shows it as the cabbage's shreds (no new tile).
+  - The window's ready line names each kind there ("8 Sauerkraut, 12 Sauer Kale"), a kind at none left out (it read
+    "22 Sauerkraut, 0 Sauer Turnip" before).
+  - Console: `TPFV.give("sauerKale")`, `kale` among the crops, 20 kale in `TPFV.kit("barrel")`, kale in `TPFV.barrel()`.
+  - Tests: kale's cellar numbers and storages, packing, mixing, the shreds shown, its portions, the window, the console.
+    Golden cellar report gains kale's rows.
+- `tools/build_tileset.py` runs again: Core's `barrel_tiles` returns the lidded overlay too since Core 0.1.94. The
+  rebuild is byte-identical apart from the new icon.
+
 ## 0.0.27
 - The kraut's words are its own barrels' only (`BrineBarrelUI.words(..., "kraut")`, Core 0.1.94): with Dairy's brined
   cheese also on the Brine Barrel, an empty barrel speaks Core's words and lists both. A barrel packed before Core
