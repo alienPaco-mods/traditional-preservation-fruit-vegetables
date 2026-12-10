@@ -1,5 +1,11 @@
 # Changelog: Traditional Preservation (Fruits and Vegetables)
 
+## 0.0.29
+- **Tomato Paste has its own icon** (user, 2026-12-11: "a blob of paste, not that tube that appears from nowhere";
+  mock `art/tomato_paste_blob_mock.png`, B): a dollop with a curled tip in the paste's dark brick red, on the item and
+  the Spoon Out Tomato Paste row. It was `Item_TomatoPaste`, vanilla's Tomato Paste (the tube) has the same name and the
+  pack's icon wins, so the bowl never showed; now `Item_TomatoPasteSpoonful`, painted by `tools/build_food_icons.py`.
+
 ## 0.0.28
 - **Kale** (user, 2026-12-07; ROADMAP section 8, Phase 6; mock `art/sauer_kale_mock.png`, A):
   - **In the root cellar**: kale keeps by place as the other crops do, 3 days in a warm room (vanilla's), 5 in a cool

@@ -155,7 +155,7 @@ module TraditionalPreservationFruitVegetables
         DisplayCategory = Food,
         ItemType = base:food,
         Weight = 0.15,
-        Icon = TomatoPaste,
+        Icon = TomatoPasteSpoonful,
         HungerChange = -10.0,
         ThirstChange = 5.0,
         UnhappyChange = -5,
