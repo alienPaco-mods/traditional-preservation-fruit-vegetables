@@ -317,7 +317,7 @@ Events.OnFillInventoryObjectContextMenu.Add(function(playerNum, context, items)
     local crock = UI.firstSelected(items, function(item) return M.CROCKS[item:getFullType()] end)
     if crock and M.crockPortions(crock) >= M.PASTE_EMPTY then
         local option = context:addOption(getText("ContextMenu_" .. P .. "_SpoonOut"), playerObj, onSpoon, crock)
-        option.iconTexture = getTexture("Item_TomatoPasteSpoonful")
+        option.iconTexture = getTexture("media/textures/Item_TomatoPasteSpoonful.png")
     end
     if crock then
         addFromSourcesMenu(context, playerObj, crock)
