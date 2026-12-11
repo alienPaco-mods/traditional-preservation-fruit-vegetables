@@ -138,7 +138,7 @@
   "IGUI_TraditionalPreservationFruitVegetables_PourHelp": "Pours kraut brine into an empty barrel, up to 9 L. Then put kraut back under it: 0.15 L a portion.",
   "IGUI_TraditionalPreservationFruitVegetables_PutBackHelp": "Puts fresh kraut back under the brine: room for %1 (%2 L a portion). Each keeps its own age, and keeps here again.",
   "IGUI_TraditionalPreservationFruitVegetables_BrineOnly": "%1 L of brine",
-  "IGUI_TraditionalPreservationFruitVegetables_BrineKeeps": "the brine keeps about %1 here",
+  "IGUI_TraditionalPreservationFruitVegetables_BrineKeeps": "the brine keeps %1 here",
   "IGUI_TraditionalPreservationFruitVegetables_StageBrine": "Brine",
   "IGUI_TraditionalPreservationFruitVegetables_BandBrineText": "%1 L, no kraut: drain it to move the barrel",
   "IGUI_TraditionalPreservationFruitVegetables_BandBrineMouldy": "%1 L gone mouldy: drain it",

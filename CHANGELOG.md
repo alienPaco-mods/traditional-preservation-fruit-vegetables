@@ -1,5 +1,8 @@
 # Changelog: Traditional Preservation (Fruits and Vegetables)
 
+## 0.0.31
+- No doubled "about" in the kraut barrel's brine line ("cured in about about 16 days"): the time text says "about" itself.
+
 ## 0.0.30
 - **Spoon Out Tomato Paste's row shows its icon** (user, 2026-12-11: no icon in 0.0.29): a bare
   `getTexture("Item_X")` finds a mod texture only once something has loaded it; the row takes the full path.
