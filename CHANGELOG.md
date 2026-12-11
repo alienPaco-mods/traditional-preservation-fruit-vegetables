@@ -1,5 +1,9 @@
 # Changelog: Traditional Preservation (Fruits and Vegetables)
 
+## 0.0.32
+- The kraut barrel's band and keep line say keeping as TP Core's keeping times (`UI.keepTime`): "keeps about 5
+  months, 20 days here".
+
 ## 0.0.31
 - No doubled "about" in the kraut barrel's brine line ("cured in about about 16 days"): the time text says "about" itself.
 

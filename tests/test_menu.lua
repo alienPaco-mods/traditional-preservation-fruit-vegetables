@@ -280,7 +280,7 @@ check("already soft: when it spoils", text == "60 h above 27°C, spoils at 120")
 word, text, look = KrautUI.band(sealed, { stage = "Fermenting", temperature = 0, hotHours = 0 })
 check("stalled in the cold: amber", text == "stopped: too cold to sour" and look == InfoWindow.BAND_WAITING)
 word, text, look = KrautUI.band({ soft = true }, { stage = "Ready", daysLeft = 170.4 })
-check("ready but soft: amber, how long it keeps", word == "Soft" and text == "keeps about 170 d here" and look == InfoWindow.BAND_WAITING)
+check("ready but soft: amber, how long it keeps", word == "Soft" and text == "keeps about 5 months, 20 days here" and look == InfoWindow.BAND_WAITING)
 -- Drain Brine clears the record in place while the window still holds the status it worked out before (the crash
 -- seen in game, session 83): the band reads the litres from that status.
 word, text = KrautUI.band({}, { stage = "Brine", brine = 4.5 })

@@ -136,7 +136,7 @@ function KrautUI.band(barrel, status)
         end
         return getText(KEY .. "StageBrine"), say(KEY .. "BandBrineText", litresText(status.brine)), InfoWindow.BAND_WAITING
     elseif stage == "Ready" then
-        local text = status.daysLeft and say(KEY .. "BandReadyText", string.format("%.0f", status.daysLeft))
+        local text = status.daysLeft and say(KEY .. "BandReadyText", UI.keepTime(status.daysLeft))
             or getText(KEY .. "KeepsForever")
         if barrel.soft then return getText(KEY .. "BandSoft"), text, InfoWindow.BAND_WAITING end
         return getText(KEY .. "StageReady"), text, InfoWindow.BAND_WORKING
