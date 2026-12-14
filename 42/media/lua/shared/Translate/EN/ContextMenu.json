@@ -42,5 +42,6 @@
   "ContextMenu_TraditionalPreservationFruitVegetables_PourFrom": "%1 (%2 L)",
   "ContextMenu_TraditionalPreservationFruitVegetables_PutBack": "Put Back %1",
   "ContextMenu_TraditionalPreservationFruitVegetables_Unseal": "Unseal",
-  "ContextMenu_TraditionalPreservationFruitVegetables_PackPasta": "Pack Pasta (%1)"
+  "ContextMenu_TraditionalPreservationFruitVegetables_PackPasta": "Pack Pasta (%1)",
+  "ContextMenu_TraditionalPreservationFruitVegetables_RackHang_pasta": "Hang Pasta"
 }

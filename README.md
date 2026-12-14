@@ -1,4 +1,4 @@
-# Traditional Preservation (Fruits and Vegetables) — Build 42 prototype (v0.0.34)
+# Traditional Preservation (Fruits and Vegetables) — Build 42 prototype (v0.0.35)
 
 Vegetables kept the old way, without electricity. Built: **the root cellar** (vanilla vegetables keep by place, and
 potatoes, garlic, onions, sweet potatoes and pumpkins cure), **three storages** (Onion and Garlic Pole, Vegetable Crate (Hay), Vegetable Crate (Sand)) and garlic and onion **braids**, **the clamp** (roots kept outdoors under straw and soil through the winter), and **the kraut barrel** (cabbage and turnip soured in salt).
@@ -251,15 +251,25 @@ Home egg pasta, the way noodles were made in farm kitchens: flour and eggs, roll
    eggs**, no water, make one **Pasta Dough**, one portion. It keeps 1 day, 2 to rotten.
 2. **Roll and Cut Pasta** (a rolling pin and a sharp knife): the dough becomes **Fresh Pasta**, 1 / 2 days. It is
    vanilla pasta to the game (`base:pasta`): vanilla's Place Pasta in a pot or saucepan takes one whole.
-3. **Dried Pasta**: one portion that never spoils, a sixth of a vanilla bag of Pasta (560 kcal; vanilla's pot holds
-   its own food, so the eggs' food is not carried). Drying on the Drying Frame comes next.
-4. **Pack Pasta** on loose Dried Pasta: every loose portion carried goes into vanilla Pasta bags, part bags topped
+3. **Hang Pasta** on TP Core's **Drying Frame** (only the frame; the right-click menu, or drag it onto the frame's
+   cells): it dries in **24 hours** at 15-25 C, half as fast at 10 C, not at all at 5 C or below. Only moving air dries
+   it: in the open or under a roof at full speed, in a room with a window open at 0.65, in a shut room or a basement
+   not at all, unless a fire is within reach (the fire draws the air: an aired room's speed at the fire's heat). Damp
+   outside air slows it from 60 percent humidity to nothing at 90; rain stops it on an open frame. While wet it keeps
+   Fresh Pasta's 2 days, its hours counting by how wet it still is, squared: a day at full speed spends about 8 of the
+   48. The frame shows it draped over the rails, yellow while wet, cream when dry, grey-green rotten. Taken down early
+   it is Fresh Pasta that goes on drying where it stopped when hung again.
+4. **Dried Pasta**: one portion that never spoils, a sixth of a vanilla bag of Pasta (560 kcal; vanilla's pot holds
+   its own food, so the eggs' food is not carried).
+5. **Pack Pasta** on loose Dried Pasta: every loose portion carried goes into vanilla Pasta bags, part bags topped
    up first (the fullest first), then an empty **Paper Bag** each further 6. A bag of 4 portions is a vanilla Pasta
    holding four sixths of its food, and merges with TP Core's Add to.
 
 A portion is 10 uses of flour, the same as a vanilla bread dough, so pasta is as rich as bread from the same flour.
-Code: `shared/TraditionalPreservationFruitVegetablesPasta.lua` (`M.pastaPackPlan`, `M.packPasta`), `client/...PastaUI.lua`
-(the Pack Pasta row), action `TPPackPasta`; the items and recipes in the script. Console: `TPFV.kit("pasta")`,
+Code: `shared/TraditionalPreservationFruitVegetablesPasta.lua` (`M.pastaPackPlan`, `M.packPasta`),
+`shared/...PastaDrying.lua` (the frame's `pasta` kind, `M.recordPastaWeather`), `client/...PastaUI.lua` (the Pack Pasta
+row, the frame's menu and window part), action `TPPackPasta`; the items and recipes in the script; icons and the
+frame's spots from `tools/pasta_art.py` (by `build_food_icons.py` and `build_tileset.py`). Console: `TPFV.kit("pasta")`,
 `TPFV.give("driedPasta")`.
 
 ## Rebuilding the tileset

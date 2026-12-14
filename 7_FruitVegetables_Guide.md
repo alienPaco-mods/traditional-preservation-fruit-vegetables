@@ -15,10 +15,11 @@
 7. The Clamp
 8. Sauerkraut
 9. Tomato Paste
-10. How Long It Keeps
-11. Places and Seasons
-12. Tips and Troubleshooting
-13. Sandbox Settings
+10. Egg Pasta
+11. How Long It Keeps
+12. Places and Seasons
+13. Tips and Troubleshooting
+14. Sandbox Settings
 
 ---
 
@@ -233,7 +234,32 @@ The Sicilian *'strattu* and the Balkan *salça*: tomatoes cooked down at the fir
 
 ---
 
-## 10. How Long It Keeps
+## 10. Egg Pasta
+
+Farmhouse noodles: flour and eggs, rolled, cut and hung over a rail to dry. Any month with warm, moving air.
+
+| | |
+|---|---|
+| Dough | **Make Pasta Dough**: 10 uses of flour and 2 eggs, a bowl and a spoon. Cooking 1. No water |
+| Cut | **Roll and Cut Pasta**: a rolling pin and a sharp knife. **Fresh Pasta** keeps 1 day, 2 to rotten |
+| Cook fresh | Vanilla's **Place Pasta** takes one Fresh Pasta whole: one pot |
+| Dry | **Hang Pasta** on Core's **Drying Frame**: 24 hours at 15 to 25 C |
+| Slower | Half as fast at 10 C, a room with a window open at about two thirds |
+| Stops | 5 C or colder, a shut room or basement, damp air, rain on an open frame |
+| By a fire | A fire within reach dries it even in a shut room, at the fire's heat |
+| Dried Pasta | One portion, never spoils: a sixth of a bag of Pasta, 560 kcal |
+
+**To make dried pasta**
+1. Make the dough and roll and cut it the same day.
+2. Hang it on a Drying Frame outdoors, under a roof, by an open window or near a fire.
+3. Take it down after a day: **Dried Pasta**. Taken down early it is still Fresh Pasta, and it goes on drying when hung again.
+4. **Pack Pasta** on a Dried Pasta puts every loose portion you carry into Pasta bags: part bags first, then an empty **Paper Bag** for each 6.
+
+Wet pasta that isn't drying spoils in 2 days. Drying slows that: a day of good drying uses about a third of a day of it.
+
+---
+
+## 11. How Long It Keeps
 
 Vegetables are in chapter 4.
 
@@ -259,7 +285,7 @@ A powered freezer keeps a crock for good.
 
 ---
 
-## 11. Places and Seasons
+## 12. Places and Seasons
 
 Everything here goes by the temperature of the place it is in. The places themselves are in the Core guide.
 
@@ -275,7 +301,7 @@ Everything here goes by the temperature of the place it is in. The places themse
 
 ---
 
-## 12. Tips and Troubleshooting
+## 13. Tips and Troubleshooting
 
 - **Cure potatoes in a mild room first**, then carry them down.
 - **Everything down before the first hard frost**, or by the fire. Leeks and kale can stay.
@@ -297,7 +323,7 @@ Everything here goes by the temperature of the place it is in. The places themse
 
 ---
 
-## 13. Sandbox Settings
+## 14. Sandbox Settings
 
 Under **Traditional Preservation (Fruits and Vegetables)**:
 

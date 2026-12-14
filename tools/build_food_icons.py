@@ -7,6 +7,8 @@ oil or fat (a thin pale band over the paste). A spooned portion of Tomato Paste 
 tip, painted from nothing (WIP/TPCore/art/tomato_paste_blob_mock.py, B, user 2026-12-11), in the same dark brick red. Approved mock: WIP/TPCore/art/tomato_paste_mock.py (user, 2026-11-27: "a darker
 red, it's too bloodlike").
 
+The egg pasta's icons (Pasta Dough, Fresh Pasta, Dried Pasta) are tools/pasta_art.py's.
+
 Usage: python3 tools/build_food_icons.py [path/to/ProjectZomboid/projectzomboid]
 Needs Pillow. Rerun after editing the colours below.
 """
@@ -20,6 +22,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(os.environ.get("TPCORE", Path(__file__).resolve().parents[2] / "TraditionalPreservationCore")) / "tools"))
 import pzart  # noqa: E402
+import pasta_art  # noqa: E402
 
 GAME = Path.home() / ".local/share/Steam/steamapps/common/ProjectZomboid/projectzomboid"
 ICON_PACKS = ["UI2.pack", "UI.pack"]
@@ -162,7 +165,9 @@ def main():
         crock(icons[source], capped).save(folder / f"Item_{name}.png")
     # Its own name: vanilla's Tomato Paste (the tube) is Item_TomatoPaste, and the pack's icon wins over a loose file.
     paste_dollop(seed=2, peak=4, ry=7).save(folder / "Item_TomatoPasteSpoonful.png")
-    print(f"wrote {len(CROCKS) + len(JARS) + 1} icons to {folder}")
+    for name in pasta_art.ICONS:
+        pasta_art.icon(name).save(folder / f"Item_{name}.png")
+    print(f"wrote {len(CROCKS) + len(JARS) + 1 + len(pasta_art.ICONS)} icons to {folder}")
 
 
 if __name__ == "__main__":

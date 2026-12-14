@@ -341,8 +341,9 @@ local KITS = {
     },
     pasta = {
         about = "2 bags of flour, 24 eggs, a bowl, a spoon, a rolling pin and a kitchen knife to make and cut 12 "
-            .. "portions; 2 Fresh Pasta and a cooking pot to cook one at once; 10 Dried Pasta, 2 Paper Bags and a Pasta bag "
-            .. "of 2 portions to pack",
+            .. "portions; a hammer, 6 long sticks, 3 nails and 4 twine to build a Drying Frame (Woodwork 2) and hang them; "
+            .. "2 Fresh Pasta and a cooking pot to cook one at once; 10 Dried Pasta, 2 Paper Bags and a Pasta bag of 2 "
+            .. "portions to pack",
         give = function(inventory)
             add(inventory, "Base.Flour2", 2)
             add(inventory, "Base.Egg", 24)
@@ -350,6 +351,10 @@ local KITS = {
             add(inventory, "Base.Spoon")
             add(inventory, "Base.RollingPin")
             add(inventory, "Base.KitchenKnife")
+            add(inventory, "Base.Hammer")
+            add(inventory, "Base.LongStick", 6)
+            add(inventory, "Base.Nails", 3)
+            add(inventory, "Base.Twine", 4)
             add(inventory, M.FRESH_PASTA, 2)
             add(inventory, "Base.Pot")
             add(inventory, M.DRIED_PASTA, 10)

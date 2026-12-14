@@ -1,5 +1,17 @@
 # Changelog: Traditional Preservation (Fruits and Vegetables)
 
+## 0.0.35
+- **Egg pasta dries on TP Core's Drying Frame** (NewChains_Design section 6; user, 2026-12-14): a `pasta` rack kind,
+  Fresh Pasta only, frame only. 24 hours at 15-25 C, half at 10, none at 5 or below; moving air only (shut rooms and
+  basements dry nothing, an open window 0.65, a fire draws the air); damp from 60 percent humidity to nothing at 90; rain
+  stops it in the open. Wet it keeps Fresh Pasta's 2 days by the wetness squared. Taken down dry it is Dried Pasta.
+  Its menu and window part (Hang Pasta, a Pasta tab, band, drag onto the cells). The FV weather reading records
+  humidity and rain for it.
+- **Pasta art** (mock `art/pasta_mock.png`: dough, Fresh A, Dried C): Item_EggPastaDough, Item_EggPastaFresh,
+  Item_EggPastaDried; the frame's spots wet, dry and rotten (tiles 26-73, the sheet now 8 x 10), all from
+  `tools/pasta_art.py`.
+- The pasta kit adds the frame's materials. test_pasta covers the drying; test_menu loads Core's rack menu first.
+
 ## 0.0.34
 - Make Pasta Dough and Roll and Cut Pasta need Cooking 1, as tomato paste (user, 2026-12-14; 0.0.33 had no gate).
 

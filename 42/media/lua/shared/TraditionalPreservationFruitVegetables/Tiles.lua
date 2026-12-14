@@ -5,7 +5,7 @@ return {
     SHEETS = {
         {
             prefix = "traditionalpreservationfruitvegetables_01_",
-            tiles = 64,
+            tiles = 80,
         },
     },
     FACE_COUNT = 2,
@@ -36,6 +36,9 @@ return {
         },
     },
     LEVELS = 3,
+    PASTA_SPOTS = 26,
+    PASTA_LOOKS = 3,
+    FRAME_SPOTS = 8,
     CLAMP = {
         tile = "traditionalpreservationfruitvegetables_01_22",
         earthed = "traditionalpreservationfruitvegetables_01_23",

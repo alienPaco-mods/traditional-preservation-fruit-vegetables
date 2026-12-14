@@ -105,6 +105,9 @@ Weather.onReading(function(now, climate)
     M.advance(M.getLedger(), now, climate:getTemperature())
     M.recordCellarWeather(now, climate:getTemperature())
     M.PASTE_KEEPER.recordWeather(now, climate:getTemperature())
+    -- Pasta on the Drying Frame minds the damp and the rain too (TraditionalPreservationFruitVegetablesPastaDrying).
+    M.recordPastaWeather(M.getLedger(), now, climate:getHumidity(),
+        climate:getPrecipitationIntensity() > 0 and not climate:getPrecipitationIsSnow())
 end)
 
 storageTracker.start()

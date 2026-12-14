@@ -122,4 +122,54 @@ check("the food moves exactly: a topped-up bag is a full vanilla bag, the new on
 check("a packed bag takes TP Core's Add to as a vanilla one (BulkBags room in uses)",
     BulkBags.room(newBag) == 20 and BulkBags.room(part) == 0)
 
+-- Drying on the frame
+local Rack = require "TraditionalPreservationCore/Rack"
+local Weather = require "TraditionalPreservationCore/Weather"
+local kind = Rack.kindFor({ getFullType = function() return M.FRESH_PASTA end })
+check("the frame's pasta kind takes Fresh Pasta, not Dried", kind and kind.id == M.PASTA_DRY_KIND
+    and Rack.kindFor({ getFullType = function() return M.DRIED_PASTA end }) ~= kind)
+check("full speed 15-25 C outdoors, half at 10 C, none at 5 C",
+    near(M.pastaDryRate(20, "Open", 0.3, false), 1) and near(M.pastaDryRate(10, "Covered", 0.3, false), 0.5)
+    and M.pastaDryRate(5, "Open", 0.3, false) == 0)
+check("still air dries nothing (a shut room, a basement); an open window at 0.65",
+    M.pastaDryRate(20, "Sheltered") == 0 and M.pastaDryRate(20, "Basement") == 0 and near(M.pastaDryRate(20, "AiredRoom", 0.3), 0.65))
+check("damp outside air slows it to nothing at 90 percent; rain stops it in the open, not under a roof",
+    near(M.pastaDryRate(20, "Open", 0.75, false), 0.5) and M.pastaDryRate(20, "Open", 0.9, false) == 0
+    and M.pastaDryRate(20, "Open", 0.3, true) == 0 and near(M.pastaDryRate(20, "Covered", 0.3, true), 1))
+check("by a fire a shut room dries as an aired one, at the fire's heat", near(M.pastaFireRate(20, "Sheltered"), 0.65)
+    and near(M.pastaFireRate(30, "AiredRoom"), 0.65) and near(M.pastaFireRate(25, "Open"), 1))
+check("the spot sprites come after the clamp's: 3 looks, 8 spots, 2 facings in the sheet",
+    M.pastaSpotSprite(0, 1, 0):match("_(%d+)$") == "26" and M.pastaSpotSprite(2, 8, 1):match("_(%d+)$") == "73")
+
+local function freshItem(age, dried)
+    local modData = { [M.PASTA_DRIED_KEY] = dried }
+    return { getActualWeight = function() return 0.5 end, getDisplayName = function() return "Fresh Pasta" end,
+        getAge = function() return age end, getModData = function() return modData end,
+        getFullType = function() return M.FRESH_PASTA end, isRotten = function() return age >= 2 end }
+end
+local function ledgerAt() return M.fillPastaLedger({ lastHour = 0 }) end
+-- Runs a piece hours at rate an hour at place, a look an hour.
+local function run(piece, ledger, place, rate, hours, start)
+    for h = 1, hours do
+        ledger[M.PASTA_PROCESS .. place] = ledger[M.PASTA_PROCESS .. place] + rate
+        ledger.lastHour = (start or 0) + h
+        kind.update(piece, place, (start or 0) + h, nil, ledger, nil)
+    end
+end
+local ledger = ledgerAt()
+local piece = kind.piece(freshItem(0), "Open", 0, ledger)
+run(piece, ledger, "Open", 1, 24)
+check("a day at full speed: dry, its wet hours spent about 8 of 48 (the wetness squared)",
+    kind.finished(piece) and near(piece.kept, 8, 0.05) and not M.pastaRotten(piece) and M.pastaOutputType(piece) == M.DRIED_PASTA)
+ledger = ledgerAt()
+piece = kind.piece(freshItem(0), "Sheltered", 0, ledger)
+run(piece, ledger, "Sheltered", 0, 48)
+check("a shut room: no drying, and wet it rots in its 2 days", piece.dried == 0 and M.pastaRotten(piece) and kind.finished(piece))
+ledger = ledgerAt()
+piece = kind.piece(freshItem(0.5, 6), "Open", 0, ledger)
+check("a half-day-old piece taken down at a quarter dry hangs again where it stopped", piece.kept == 12 and piece.dried == 6)
+local looks = { { dried = 24, kept = 8 }, { dried = 10, kept = 6 } }
+check("a spot shows wet while any is wet, dry when all are, rotten if any rotted",
+    kind.spot(looks) == 0 and kind.spot({ looks[1] }) == 1 and kind.spot({ looks[1], { dried = 2, kept = 48 } }) == 2)
+
 H.done()

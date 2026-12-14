@@ -5,7 +5,7 @@ The barrel is TP Core's Brine Barrel since 0.0.26 (Core's tools/brine_barrel_til
 board and weighting stone it shows once weighed down). What this mod adds to it are the attached sprites of the kraut
 in an open barrel, layered on top by Core's World: shredded cabbage, turnip or both mixed at the rim while it is being
 packed, or kraut left once it is unsealed, drawn to the barrel's shape (imported from Core's file). The shapes are this
-mod's own. Then the storages and the clamp.
+mod's own. Then the storages, the clamp, and egg pasta on TP Core's Drying Frame (tools/pasta_art.py).
 
 Usage: python3 tools/build_tileset.py [game folder]
 Needs Pillow, and the game's UI2.pack for the item icons (vanilla's Cabbage, Turnip and Kale, recoloured). Deterministic: a rerun with no change gives byte-identical files.
@@ -21,12 +21,13 @@ from PIL import Image, ImageChops, ImageDraw
 sys.path.insert(0, str(Path(os.environ.get("TPCORE", Path(__file__).resolve().parents[2] / "TraditionalPreservationCore")) / "tools"))
 import pzart  # noqa: E402
 import brine_barrel_tiles as barrel_art  # noqa: E402
+import pasta_art  # noqa: E402
 from brine_barrel_tiles import FOOT_X, TOP, INNER, SQUASH, OVERLAY_WEATHER, box, line  # noqa: E402
 
 MOD = "TraditionalPreservationFruitVegetables"
 NAME = "traditionalpreservationfruitvegetables"
 TILESET = NAME + "_01"
-COLUMNS, ROWS = 8, 8
+COLUMNS, ROWS = 8, 10
 PAGE_SIZE = 512
 SS = 4
 
@@ -52,6 +53,10 @@ LEVELS = 3
 # title and icon follow it.
 CLAMP = {"tile": 22, "earthed": 23, "wet": 24, "wetEarthed": 25, "group": "Root", "custom": "Clamp", "container": "clamp",
          "earthedContainer": "earthedclamp", "capacity": 75}
+# Egg pasta draped on TP Core's Drying Frame (tools/pasta_art.py on its tools/rack_tiles.py): a tile for each spot, by
+# its look (wet, dry, rotten: pasta_art.LOOKS) and facing, from PASTA_SPOTS (pasta_spot).
+PASTA_SPOTS = 26
+FRAME_SPOTS = len(pasta_art.rack.SLOTS)
 
 CABBAGE = (196, 206, 150)
 MIXED_GREEN = (160, 180, 110)  # the cabbage in a mixed barrel, a shade deeper to stand out on the turnip
@@ -538,6 +543,11 @@ ICONS = [("Sauerkraut", "Item_Cabbage", (222, 210, 150)), ("SauerTurnip", "Item_
          ("SauerKale", "Item_Kale", (150, 150, 86))]
 
 
+def pasta_spot(look, slot, face):
+    """A frame spot's tile: look 0 wet, 1 dry, 2 rotten; slot 0 to FRAME_SPOTS - 1; face 0 S, 1 E."""
+    return PASTA_SPOTS + (look * FRAME_SPOTS + slot) * len(FACES) + face
+
+
 def write_icons(folder, game):
     folder.mkdir(parents=True, exist_ok=True)
     vanilla = pzart.extract_sprites(game / "media/texturepacks/UI2.pack", {source for _, source, _ in ICONS})
@@ -558,6 +568,9 @@ def lua_tiles():
         "STORAGES": {key: {"tile": prefix + str(storage["tile"]), "overlay": storage["overlay"], "container": storage["container"],
                            "capacity": storage["capacity"]} for key, storage in STORAGES.items()},
         "LEVELS": LEVELS,
+        "PASTA_SPOTS": PASTA_SPOTS,
+        "PASTA_LOOKS": len(pasta_art.LOOKS),
+        "FRAME_SPOTS": FRAME_SPOTS,
         "CLAMP": {"tile": prefix + str(CLAMP["tile"]), "earthed": prefix + str(CLAMP["earthed"]), "wet": prefix + str(CLAMP["wet"]),
                   "wetEarthed": prefix + str(CLAMP["wetEarthed"]), "container": CLAMP["container"],
                   "earthedContainer": CLAMP["earthedContainer"], "capacity": CLAMP["capacity"]},
@@ -577,6 +590,10 @@ def main():
         tiles[OVERLAYS["cabbage"] + face] = paint_shreds(CABBAGE, 21 + face)
         tiles[OVERLAYS["turnip"] + face] = paint_shreds(TURNIP, 31 + face)
         tiles[OVERLAYS["mixed"] + face] = paint_shreds(CABBAGE, 51 + face, TURNIP)
+    for face in range(len(FACES)):
+        for look in range(len(pasta_art.LOOKS)):
+            for slot in range(FRAME_SPOTS):
+                tiles[pasta_spot(look, slot, face)] = pasta_art.spot_overlay(face, slot, look)
     tiles[STORAGES["pole"]["tile"]] = paint_pole()
     tiles[STORAGES["hayCrate"]["tile"]] = paint_crate("hay")
     tiles[STORAGES["sandCrate"]["tile"]] = paint_crate("sand")

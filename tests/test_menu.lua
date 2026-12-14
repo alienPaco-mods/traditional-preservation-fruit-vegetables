@@ -100,6 +100,8 @@ function isClient() return false end
 MapObjects = { OnLoadWithSprite = function() end }
 dofile((os.getenv("TPCORE") or "../TraditionalPreservationCore") .. "/42/media/lua/server/TraditionalPreservationCore/BrineBarrelWorld.lua")
 dofile("42/media/lua/server/TraditionalPreservationFruitVegetablesWorld.lua")
+-- Core's rack menu (the pasta's Drying Frame part) first, so the barrel's handler is the last added.
+require "TraditionalPreservationCore/RackUI"
 dofile("42/media/lua/client/TraditionalPreservationFruitVegetablesUI.lua")
 local handlers = H.handlers.OnFillWorldObjectContextMenu
 local onFillMenu = handlers[#handlers]
