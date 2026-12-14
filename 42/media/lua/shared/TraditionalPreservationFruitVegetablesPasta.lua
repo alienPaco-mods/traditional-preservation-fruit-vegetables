@@ -13,6 +13,8 @@ M.FRESH_PASTA = "TraditionalPreservationFruitVegetables.FreshPasta"
 M.DRIED_PASTA = "TraditionalPreservationFruitVegetables.DriedPasta"
 M.PASTA_BAG = "Base.Pasta"
 M.PAPER_BAG = "Base.PaperBag"
+-- Every empty Paper Bag packs, the branded ones too (as Salt & Lime's Create Bag of Salt takes them).
+M.PAPER_BAGS = { M.PAPER_BAG, "Base.Paperbag_Jays", "Base.Paperbag_Spiffos" }
 M.PASTA_PORTION_USES = 10     -- one portion, one vanilla Place Pasta (item 10 tags[base:pasta])
 M.PASTA_BAG_PORTIONS = 6      -- a vanilla Pasta bag: 60 uses
 
@@ -80,8 +82,10 @@ function M.pastaPackItems(character)
         return found
     end
     local paperBags = {}
-    for _, bag in ipairs(list(M.PAPER_BAG)) do
-        if bag:getItemContainer() == nil or bag:getItemContainer():isEmpty() then table.insert(paperBags, bag) end
+    for _, fullType in ipairs(M.PAPER_BAGS) do
+        for _, bag in ipairs(list(fullType)) do
+            if bag:getItemContainer() == nil or bag:getItemContainer():isEmpty() then table.insert(paperBags, bag) end
+        end
     end
     return list(M.DRIED_PASTA), list(M.PASTA_BAG), paperBags
 end

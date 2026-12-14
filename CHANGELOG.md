@@ -1,5 +1,9 @@
 # Changelog: Traditional Preservation (Fruits and Vegetables)
 
+## 0.0.37
+- Pack Pasta takes any empty Paper Bag, Jay's and Spiffo's too (the bag types of Salt & Lime's Create Bag of Salt);
+  it took only the plain one, so a carried branded bag read *Needs an empty Paper Bag*.
+
 ## 0.0.36
 - The Drying Frame's Pasta tab: each portion's row gives its share dried with the time left (*40%, dry in 35h*), and
   the share when it is not drying, as the rack's rows do.

@@ -253,7 +253,7 @@ Farmhouse noodles: flour and eggs, rolled, cut and hung over a rail to dry. Any 
 1. Make the dough and roll and cut it the same day.
 2. Hang it on a Drying Frame outdoors, under a roof, by an open window or near a fire.
 3. Take it down after a day: **Dried Pasta**. Taken down early it is still Fresh Pasta, and it goes on drying when hung again.
-4. **Pack Pasta** on a Dried Pasta puts every loose portion you carry into Pasta bags: part bags first, then an empty **Paper Bag** for each 6.
+4. **Pack Pasta** on a Dried Pasta puts every loose portion you carry into Pasta bags: part bags first, then an empty **Paper Bag** (any kind) for each 6.
 
 Wet pasta that isn't drying spoils in 2 days. Drying slows that: a day of good drying uses about a third of a day of it.
 

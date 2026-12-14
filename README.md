@@ -1,4 +1,4 @@
-# Traditional Preservation (Fruits and Vegetables) — Build 42 prototype (v0.0.36)
+# Traditional Preservation (Fruits and Vegetables) — Build 42 prototype (v0.0.37)
 
 Vegetables kept the old way, without electricity. Built: **the root cellar** (vanilla vegetables keep by place, and
 potatoes, garlic, onions, sweet potatoes and pumpkins cure), **three storages** (Onion and Garlic Pole, Vegetable Crate (Hay), Vegetable Crate (Sand)) and garlic and onion **braids**, **the clamp** (roots kept outdoors under straw and soil through the winter), and **the kraut barrel** (cabbage and turnip soured in salt).
@@ -262,7 +262,7 @@ Home egg pasta, the way noodles were made in farm kitchens: flour and eggs, roll
 4. **Dried Pasta**: one portion that never spoils, a sixth of a vanilla bag of Pasta (560 kcal; vanilla's pot holds
    its own food, so the eggs' food is not carried).
 5. **Pack Pasta** on loose Dried Pasta: every loose portion carried goes into vanilla Pasta bags, part bags topped
-   up first (the fullest first), then an empty **Paper Bag** each further 6. A bag of 4 portions is a vanilla Pasta
+   up first (the fullest first), then an empty **Paper Bag** (Jay's and Spiffo's too) each further 6. A bag of 4 portions is a vanilla Pasta
    holding four sixths of its food, and merges with TP Core's Add to.
 
 A portion is 10 uses of flour, the same as a vanilla bread dough, so pasta is as rich as bread from the same flour.

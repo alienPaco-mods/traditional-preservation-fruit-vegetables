@@ -122,6 +122,15 @@ check("the food moves exactly: a topped-up bag is a full vanilla bag, the new on
 check("a packed bag takes TP Core's Add to as a vanilla one (BulkBags room in uses)",
     BulkBags.room(newBag) == 20 and BulkBags.room(part) == 0)
 
+inv = inventory()
+for _ = 1, 8 do inv:AddItem(M.DRIED_PASTA) end
+inv:AddItem("Base.Paperbag_Jays")
+inv:AddItem("Base.Paperbag_Spiffos")
+plan = M.packPasta(character(inv))
+check("the branded Paper Bags pack too (Jay's, Spiffo's: Salt & Lime's bag types): 6 and 2",
+    plan.packed == 8 and #plan.newBags == 2 and inv:count("Base.Paperbag_Jays") == 0
+    and inv:count("Base.Paperbag_Spiffos") == 0 and inv:count(M.DRIED_PASTA) == 0)
+
 -- Drying on the frame
 local Rack = require "TraditionalPreservationCore/Rack"
 local Weather = require "TraditionalPreservationCore/Weather"
