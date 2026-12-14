@@ -1,6 +1,6 @@
 -- Traditional Preservation (Fruits and Vegetables) B42: Braid and Unbraid on garlic and onions, the door rule for the
 -- storages, and the cellar's look at vegetables (TP Core's PlaceKeepingUI). The kraut's rows and pieces on TP Core's
--- Brine Barrel are ...KrautUI.lua; the barrel's menu and window are Core's. Pack Pasta is ...PastaUI.lua.
+-- Brine Barrel are ...KrautUI.lua; the barrel's menu and window are Core's. The pasta's frame part is ...PastaUI.lua.
 local UI = require "TraditionalPreservationCore/UI"
 local KeepingTooltip = require "TraditionalPreservationCore/KeepingTooltip"
 local PlaceKeepingUI = require "TraditionalPreservationCore/PlaceKeepingUI"

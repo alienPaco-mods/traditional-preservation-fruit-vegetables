@@ -6,7 +6,7 @@
 -- nothing dries while it rains. By a fire (TP Core's Fireside) at the fire's heat, the fire drawing the air (a shut room
 -- dries as an aired one) and the air dry. While wet it keeps its Fresh Pasta days, its hours counting by how wet it
 -- still is, squared (Yeast's cakes, Fish & Meat's glue): at full speed it spends about 8 of its 48 hours to rotten.
--- Taken down dry it is Dried Pasta; before that it comes off as Fresh Pasta, its drying kept on it to go on when hung
+-- Taken down dry it is a one-portion vanilla Pasta (M.pastaOf); before that it comes off as Fresh Pasta, its drying kept on it to go on when hung
 -- again. The weather it needs past a temperature (humidity, rain) is this mod's own reading (M.recordPastaWeather).
 local M = TraditionalPreservationFruitVegetables
 local Weather = require "TraditionalPreservationCore/Weather"
@@ -141,10 +141,10 @@ function M.pastaProgress(piece)
     return math.min(piece.dried / M.PASTA_DRY_HOURS, 1), M.pastaRotten(piece)
 end
 
--- What it comes down as: Dried Pasta once dry (rotten first stays rotten), else Fresh Pasta at its kept hours, its
+-- What it comes down as: a one-portion vanilla Pasta once dry (rotten first stays rotten), else Fresh Pasta at its kept hours, its
 -- drying kept on it.
 function M.pastaOutput(piece)
-    if piece.dried >= M.PASTA_DRY_HOURS and not M.pastaRotten(piece) then return instanceItem(M.DRIED_PASTA) end
+    if piece.dried >= M.PASTA_DRY_HOURS and not M.pastaRotten(piece) then return M.pastaOf(1) end
     local item = instanceItem(M.FRESH_PASTA)
     item:setAge(math.min(piece.kept, M.PASTA_ROTTEN_HOURS) / 24)
     item:getModData()[M.PASTA_DRIED_KEY] = piece.dried
@@ -152,7 +152,7 @@ function M.pastaOutput(piece)
 end
 
 function M.pastaOutputType(piece)
-    if piece.dried >= M.PASTA_DRY_HOURS and not M.pastaRotten(piece) then return M.DRIED_PASTA end
+    if piece.dried >= M.PASTA_DRY_HOURS and not M.pastaRotten(piece) then return M.PASTA end
     return M.FRESH_PASTA
 end
 

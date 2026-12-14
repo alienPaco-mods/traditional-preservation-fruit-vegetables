@@ -1,6 +1,6 @@
--- Checks egg pasta (TraditionalPreservationFruitVegetablesPasta.lua and the script): a portion's food is a sixth of
--- vanilla Pasta, the recipes take 10 uses of flour and 2 eggs, and Pack Pasta tops up part bags first, opens a Paper
--- Bag each further 6, and moves the food exactly. Run from the mod folder: luajit tests/test_pasta.lua
+-- Checks egg pasta (TraditionalPreservationFruitVegetablesPasta.lua and the script): the recipes take 10 uses of flour
+-- and 2 eggs, dried pasta comes off the frame as a vanilla Pasta holding a sixth of its food, and old Dried Pasta
+-- carried turns into one. Run from the mod folder: luajit tests/test_pasta.lua
 local H = dofile((os.getenv("TPCORE") or "../TraditionalPreservationCore") .. "/tests/harness.lua")
 local check, near = H.check, H.near
 H.useModPaths()
@@ -13,7 +13,7 @@ dofile("42/media/lua/shared/TraditionalPreservationFruitVegetables.lua")
 local M = TraditionalPreservationFruitVegetables
 local BulkBags = require "TraditionalPreservationCore/BulkBags"
 
--- The food values Pack Pasta moves, as vanilla's script numbers (hunger in game units: -60 is -0.6).
+-- The food values a portion holds, as vanilla's script numbers (hunger in game units: -60 is -0.6).
 local PASTA = { hunger = -0.6, thirst = 0.6, unhappy = 40, calories = 3360, carbohydrates = 656, proteins = 112, lipids = 16 }
 local PORTION = {}
 for key, value in pairs(PASTA) do PORTION[key] = value / 6 end
@@ -44,10 +44,12 @@ local function inventory()
     local self = { items = {} }
     function self:AddItem(fullType)
         local item
-        if fullType == M.PASTA_BAG then item = food(fullType, PASTA, PASTA.hunger)
+        if type(fullType) == "table" then item = fullType
+        elseif fullType == M.PASTA then item = food(fullType, PASTA, PASTA.hunger)
         elseif fullType == M.DRIED_PASTA then item = food(fullType, PORTION, PORTION.hunger)
         else item = food(fullType, {}, 0) end
         item.container = self
+        item.getWorldItem = function() return nil end
         table.insert(self.items, item)
         return item
     end
@@ -61,10 +63,9 @@ local function inventory()
     return self
 end
 
-local function bagAt(inv, portions)
-    local bag = inv:AddItem(M.PASTA_BAG)
-    for _, value in ipairs(BulkBags.VALUES) do bag[value[2]](bag, bag[value[1]](bag) * portions / 6) end
-    return bag
+instanceItem = function(fullType)
+    if fullType == M.PASTA then return food(fullType, PASTA, PASTA.hunger) end
+    return food(fullType, {}, 0)
 end
 
 local function character(inv) return { getInventory = function() return inv end } end
@@ -76,11 +77,11 @@ local function block(name)
 end
 local function number(text, field) return tonumber(text:match(field .. "%s*=%s*([%-%d%.]+)")) end
 local dried = block("DriedPasta")
-check("Dried Pasta is a sixth of vanilla Pasta: hunger -10, 560 kcal, 109.33 / 18.67 / 2.67 g, thirst +10, 0.33",
+check("old Dried Pasta (kept for saves) is a sixth of vanilla Pasta: hunger -10, 560 kcal, 109.33 / 18.67 / 2.67 g, thirst +10, 0.33",
     number(dried, "HungerChange") == -10 and number(dried, "Calories") == 560 and near(number(dried, "Carbohydrates"), 656 / 6, 0.01)
     and near(number(dried, "Proteins"), 112 / 6, 0.01) and near(number(dried, "Lipids"), 16 / 6, 0.01)
     and number(dried, "ThirstChange") == 10 and near(number(dried, "UnhappyChange"), 7, 0.01) and number(dried, "Weight") == 0.33)
-check("Dried Pasta never spoils and is vanilla pasta (base:pasta, so one Place Pasta takes it whole)",
+check("old Dried Pasta never spoils and is vanilla pasta (base:pasta, so one Place Pasta takes it whole)",
     not dried:find("DaysFresh") and dried:find("Tags = base:pasta;base:driedfood", 1, true) ~= nil)
 check("Fresh Pasta is base:pasta too, 1 / 2 days, the same food",
     block("FreshPasta"):find("Tags = base:pasta", 1, true) ~= nil and number(block("FreshPasta"), "DaysFresh") == 1
@@ -94,42 +95,23 @@ check("Roll and Cut Pasta: a rolling pin and a sharp knife kept, the dough to Fr
     and block("RollAndCutPasta"):find("tags[base:sharpknife] mode:keep", 1, true) ~= nil
     and block("RollAndCutPasta"):find("item 1 TraditionalPreservationFruitVegetables.FreshPasta", 1, true) ~= nil)
 
--- The plan
+-- A portion
+local one = M.pastaOf(1)
+check("a dried portion is a vanilla Pasta at a sixth: 10 uses, 560 kcal, every value by the same share",
+    one.fullType == M.PASTA and M.pastaPortions(one) == 1 and near(one.calories, 560, 0.01)
+    and near(one.carbohydrates, 656 / 6, 0.01) and near(one.thirst, 0.1, 1e-6) and near(one.unhappy, 40 / 6, 0.01))
+local two = M.pastaOf(2)
+check("it takes TP Core's Add to as vanilla's own: room for 5 more portions, a two-portion one for 4",
+    BulkBags.takes(one) and BulkBags.room(one) == 50 and BulkBags.room(two) == 40 and BulkBags.canAdd(one, two))
+
+-- Old Dried Pasta
 local inv = inventory()
-local part4, part1 = bagAt(inv, 4), bagAt(inv, 1)
-local plan = M.pastaPackPlan(9, { part4, part1, inv:AddItem(M.PASTA_BAG) }, 1)
-check("9 portions: the fullest part bag first (2 into the 4), then 5 into the 1, then 2 in a Paper Bag; a full bag skipped",
-    #plan.fills == 2 and plan.fills[1][1] == part4 and plan.fills[1][2] == 2 and plan.fills[2][1] == part1
-    and plan.fills[2][2] == 5 and #plan.newBags == 1 and plan.newBags[1] == 2 and plan.packed == 9 and plan.left == 0)
-plan = M.pastaPackPlan(14, {}, 2)
-check("14 portions, 2 Paper Bags: 6 and 6, 2 left over", plan.newBags[1] == 6 and plan.newBags[2] == 6 and plan.left == 2 and plan.packed == 12)
-check("no bag and no room: nothing packed", M.pastaPackPlan(3, {}, 0).packed == 0)
-
--- Packing
-inv = inventory()
-local part = bagAt(inv, 3)
-for _ = 1, 7 do inv:AddItem(M.DRIED_PASTA) end
-inv:AddItem(M.PAPER_BAG)
-plan = M.packPasta(character(inv))
-local bags = inv:getAllTypeRecurse(M.PASTA_BAG)
-local newBag = bags:get(0) == part and bags:get(1) or bags:get(0)
-check("7 loose and a 3-portion bag: the bag topped to 6, 4 in a new bag, the Paper Bag used, none loose",
-    plan.packed == 7 and M.bagPortions(part) == 6 and M.bagPortions(newBag) == 4 and inv:count(M.PAPER_BAG) == 0
-    and inv:count(M.DRIED_PASTA) == 0 and bags:size() == 2)
-check("the food moves exactly: a topped-up bag is a full vanilla bag, the new one four sixths",
-    near(part.calories, 3360, 0.01) and near(part.carbohydrates, 656, 0.01) and near(part.thirst, 0.6, 1e-6)
-    and near(newBag.calories, 2240, 0.01) and near(newBag.proteins, 112 * 4 / 6, 0.01) and near(newBag.unhappy, 40 * 4 / 6, 0.01))
-check("a packed bag takes TP Core's Add to as a vanilla one (BulkBags room in uses)",
-    BulkBags.room(newBag) == 20 and BulkBags.room(part) == 0)
-
-inv = inventory()
-for _ = 1, 8 do inv:AddItem(M.DRIED_PASTA) end
-inv:AddItem("Base.Paperbag_Jays")
-inv:AddItem("Base.Paperbag_Spiffos")
-plan = M.packPasta(character(inv))
-check("the branded Paper Bags pack too (Jay's, Spiffo's: Salt & Lime's bag types): 6 and 2",
-    plan.packed == 8 and #plan.newBags == 2 and inv:count("Base.Paperbag_Jays") == 0
-    and inv:count("Base.Paperbag_Spiffos") == 0 and inv:count(M.DRIED_PASTA) == 0)
+for _ = 1, 3 do inv:AddItem(M.DRIED_PASTA) end
+inv:AddItem("Base.Apple")
+check("carried old Dried Pasta turns into a one-portion Pasta each, nothing else touched",
+    M.convertDriedPasta(character(inv)) == 3 and inv:count(M.DRIED_PASTA) == 0 and inv:count(M.PASTA) == 3
+    and inv:count("Base.Apple") == 1 and M.pastaPortions(inv:getAllTypeRecurse(M.PASTA):get(0)) == 1)
+check("nothing left to turn: none", M.convertDriedPasta(character(inv)) == 0)
 
 -- Drying on the frame
 local Rack = require "TraditionalPreservationCore/Rack"
@@ -169,7 +151,7 @@ local ledger = ledgerAt()
 local piece = kind.piece(freshItem(0), "Open", 0, ledger)
 run(piece, ledger, "Open", 1, 24)
 check("a day at full speed: dry, its wet hours spent about 8 of 48 (the wetness squared)",
-    kind.finished(piece) and near(piece.kept, 8, 0.05) and not M.pastaRotten(piece) and M.pastaOutputType(piece) == M.DRIED_PASTA)
+    kind.finished(piece) and near(piece.kept, 8, 0.05) and not M.pastaRotten(piece) and M.pastaOutputType(piece) == M.PASTA)
 ledger = ledgerAt()
 piece = kind.piece(freshItem(0), "Sheltered", 0, ledger)
 run(piece, ledger, "Sheltered", 0, 48)

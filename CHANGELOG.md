@@ -1,5 +1,12 @@
 # Changelog: Traditional Preservation (Fruits and Vegetables)
 
+## 0.0.38
+- **Dried pasta is vanilla Pasta** (user, 2026-12-14): taken down dry from the Drying Frame a portion is a vanilla
+  Pasta holding a sixth of a full one's food (`M.pastaOf`), and TP Core's Add to puts them together up to 6. No bag
+  needed: Pack Pasta, its timed action and the Paper Bags are gone. Dried Pasta is kept for old saves only: carried,
+  it turns into a one-portion Pasta on loading and every ten game minutes (`M.convertDriedPasta`). The kit gives 4
+  one-portion Pasta and a two-portion one instead of Dried Pasta and Paper Bags.
+
 ## 0.0.37
 - Pack Pasta takes any empty Paper Bag, Jay's and Spiffo's too (the bag types of Salt & Lime's Create Bag of Salt);
   it took only the plain one, so a carried branded bag read *Needs an empty Paper Bag*.

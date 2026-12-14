@@ -166,8 +166,6 @@
   "IGUI_TraditionalPreservationFruitVegetables_NotPressed": "Nothing is on it.",
   "IGUI_TraditionalPreservationFruitVegetables_UnsealFermenting": "Not while it ferments: lifted, the kraut floats out of its brine.",
   "IGUI_TraditionalPreservationFruitVegetables_UnsealHelp": "Lifts the plank and stone off and gives them back, opening the barrel: take kraut out, draw a starter, drain or put back. With them on it stays where it is and is shut.",
-  "IGUI_TraditionalPreservationFruitVegetables_PackPastaNoBag": "Needs an empty Paper Bag, or a Pasta bag with room.",
-  "IGUI_TraditionalPreservationFruitVegetables_PackPastaLeft": "%1 left over: no more room. Carry another empty Paper Bag.",
   "IGUI_TraditionalPreservationFruitVegetables_PastaDryRotten": "Rotten: it won't dry",
   "IGUI_TraditionalPreservationFruitVegetables_PastaDryFrameOnly": "Pasta hangs on a Drying Frame",
   "IGUI_TraditionalPreservationFruitVegetables_PastaDryTab": "Pasta",

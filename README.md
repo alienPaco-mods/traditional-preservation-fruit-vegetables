@@ -1,4 +1,4 @@
-# Traditional Preservation (Fruits and Vegetables) — Build 42 prototype (v0.0.37)
+# Traditional Preservation (Fruits and Vegetables) — Build 42 prototype (v0.0.38)
 
 Vegetables kept the old way, without electricity. Built: **the root cellar** (vanilla vegetables keep by place, and
 potatoes, garlic, onions, sweet potatoes and pumpkins cure), **three storages** (Onion and Garlic Pole, Vegetable Crate (Hay), Vegetable Crate (Sand)) and garlic and onion **braids**, **the clamp** (roots kept outdoors under straw and soil through the winter), and **the kraut barrel** (cabbage and turnip soured in salt).
@@ -259,16 +259,17 @@ Home egg pasta, the way noodles were made in farm kitchens: flour and eggs, roll
    Fresh Pasta's 2 days, its hours counting by how wet it still is, squared: a day at full speed spends about 8 of the
    48. The frame shows it draped over the rails, yellow while wet, cream when dry, grey-green rotten. Taken down early
    it is Fresh Pasta that goes on drying where it stopped when hung again.
-4. **Dried Pasta**: one portion that never spoils, a sixth of a vanilla bag of Pasta (560 kcal; vanilla's pot holds
-   its own food, so the eggs' food is not carried).
-5. **Pack Pasta** on loose Dried Pasta: every loose portion carried goes into vanilla Pasta bags, part bags topped
-   up first (the fullest first), then an empty **Paper Bag** (Jay's and Spiffo's too) each further 6. A bag of 4 portions is a vanilla Pasta
-   holding four sixths of its food, and merges with TP Core's Add to.
+4. Taken down dry it is a vanilla **Pasta** holding one portion: a sixth of a full one's food (560 kcal; vanilla's
+   pot holds its own food, so the eggs' food is not carried). It never spoils, as vanilla's.
+5. TP Core's **Add to** puts portions together, up to a full Pasta of 6.
+
+Dried Pasta, the loose portion of 0.0.33-0.0.37, is kept for old saves: carried, it turns into a one-portion Pasta
+(on loading and every ten game minutes).
 
 A portion is 10 uses of flour, the same as a vanilla bread dough, so pasta is as rich as bread from the same flour.
-Code: `shared/TraditionalPreservationFruitVegetablesPasta.lua` (`M.pastaPackPlan`, `M.packPasta`),
-`shared/...PastaDrying.lua` (the frame's `pasta` kind, `M.recordPastaWeather`), `client/...PastaUI.lua` (the Pack Pasta
-row, the frame's menu and window part), action `TPPackPasta`; the items and recipes in the script; icons and the
+Code: `shared/TraditionalPreservationFruitVegetablesPasta.lua` (`M.pastaOf`, `M.convertDriedPasta`),
+`shared/...PastaDrying.lua` (the frame's `pasta` kind, `M.recordPastaWeather`), `client/...PastaUI.lua` (the old Dried
+Pasta turned on loading, the frame's menu and window part); the items and recipes in the script; icons and the
 frame's spots from `tools/pasta_art.py` (by `build_food_icons.py` and `build_tileset.py`). Console: `TPFV.kit("pasta")`,
 `TPFV.give("driedPasta")`.
 

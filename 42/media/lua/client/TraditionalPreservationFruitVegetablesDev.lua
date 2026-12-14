@@ -5,7 +5,6 @@ if not isDebugEnabled() then return end
 local M = TraditionalPreservationFruitVegetables
 local PlaceKeepingUI = require "TraditionalPreservationCore/PlaceKeepingUI"
 local Frost = require "TraditionalPreservationCore/Frost"
-local BulkBags = require "TraditionalPreservationCore/BulkBags"
 TPFV = {}
 
 local function say(text) print("[TPFV] " .. text) end
@@ -238,7 +237,7 @@ end
 local GIVES = { sauerkraut = M.KRAUTS.cabbage.product, sauerTurnip = M.KRAUTS.turnip.product, sauerKale = M.KRAUTS.kale.product,
     garlicBraid = M.BRAIDS.garlic.braid, onionBraid = M.BRAIDS.onion.braid,
     pasteCrock = M.CROCK, pasteCrockSealed = M.CROCK_SEALED, tomatoPaste = M.PASTE_PORTION,
-    pastaDough = M.PASTA_DOUGH, freshPasta = M.FRESH_PASTA, driedPasta = M.DRIED_PASTA }
+    pastaDough = M.PASTA_DOUGH, freshPasta = M.FRESH_PASTA }
 for name, crop in pairs(M.CROPS) do GIVES[name] = crop.fullType end
 local GIVE_NAMES = {}
 for name in pairs(GIVES) do table.insert(GIVE_NAMES, name) end
@@ -342,8 +341,8 @@ local KITS = {
     pasta = {
         about = "2 bags of flour, 24 eggs, a bowl, a spoon, a rolling pin and a kitchen knife to make and cut 12 "
             .. "portions; a hammer, 6 long sticks, 3 nails and 4 twine to build a Drying Frame (Woodwork 2) and hang them; "
-            .. "2 Fresh Pasta and a cooking pot to cook one at once; 10 Dried Pasta, 2 Paper Bags and a Pasta bag of 2 "
-            .. "portions to pack",
+            .. "2 Fresh Pasta and a cooking pot to cook one at once; 4 one-portion Pasta and a two-portion one to put "
+            .. "together with Add to",
         give = function(inventory)
             add(inventory, "Base.Flour2", 2)
             add(inventory, "Base.Egg", 24)
@@ -357,10 +356,8 @@ local KITS = {
             add(inventory, "Base.Twine", 4)
             add(inventory, M.FRESH_PASTA, 2)
             add(inventory, "Base.Pot")
-            add(inventory, M.DRIED_PASTA, 10)
-            add(inventory, M.PAPER_BAG, 2)
-            local bag = inventory:AddItem(M.PASTA_BAG)
-            for _, value in ipairs(BulkBags.VALUES) do bag[value[2]](bag, bag[value[1]](bag) * 2 / M.PASTA_BAG_PORTIONS) end
+            for _ = 1, 4 do inventory:AddItem(M.pastaOf(1)) end
+            inventory:AddItem(M.pastaOf(2))
         end,
     },
     cellar = {
