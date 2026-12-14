@@ -72,7 +72,8 @@ local function iconOfType(fullType)
     return script and script:getNormalTexture()
 end
 
--- One list row for a hanging portion (TP Core's PieceList row), under its own tab. Wet and not drying it is spoiling.
+-- One list row for a hanging portion (TP Core's PieceList row), under its own tab: its share dried and the time left,
+-- as the rack's rows. Wet and not drying it is spoiling.
 local function pastaRow(piece, ledger)
     local share, rotten = M.pastaProgress(piece)
     local row = { name = getItemNameFromFullType(M.pastaOutputType(piece)), tab = getText(KEY .. "PastaDryTab"),
@@ -83,9 +84,9 @@ local function pastaRow(piece, ledger)
     elseif piece.dried >= M.PASTA_DRY_HOURS then
         row.text, row.colour = getText(KEY .. "PastaDryDone"), DONE_COLOUR
     elseif left then
-        row.text = UI.say(KEY .. "PastaDryIn", UI.shortDuration(left))
+        row.text = UI.say(KEY .. "PastaDryIn", UI.percent(share), UI.shortDuration(left))
     else
-        row.text, row.colour, row.stopped, row.spoiling = getText(KEY .. "PastaDryStopped"), SLOW_COLOUR, true, true
+        row.text, row.colour, row.stopped, row.spoiling = UI.say(KEY .. "PastaDryStopped", UI.percent(share)), SLOW_COLOUR, true, true
         row.warning = getText(KEY .. "PastaDryWarnWet")
     end
     return row

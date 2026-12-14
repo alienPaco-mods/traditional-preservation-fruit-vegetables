@@ -1,5 +1,9 @@
 # Changelog: Traditional Preservation (Fruits and Vegetables)
 
+## 0.0.36
+- The Drying Frame's Pasta tab: each portion's row gives its share dried with the time left (*40%, dry in 35h*), and
+  the share when it is not drying, as the rack's rows do.
+
 ## 0.0.35
 - **Egg pasta dries on TP Core's Drying Frame** (NewChains_Design section 6; user, 2026-12-14): a `pasta` rack kind,
   Fresh Pasta only, frame only. 24 hours at 15-25 C, half at 10, none at 5 or below; moving air only (shut rooms and
