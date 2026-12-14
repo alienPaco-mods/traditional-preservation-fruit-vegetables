@@ -323,13 +323,14 @@ module TraditionalPreservationFruitVegetables
         Tooltip = Tooltip_TraditionalPreservationFruitVegetables_DriedPasta,
     }
 
-    /* Flour and eggs worked into a dough in a bowl: no water, the eggs wet it. Open to every cook. */
+    /* Flour and eggs worked into a dough in a bowl: no water, the eggs wet it. Cooking 1, as tomato paste. */
     craftRecipe MakePastaDough
     {
         timedAction = MixingBowl,
         time = 50,
         category = Cooking,
         Tags = AnySurfaceCraft;Cooking,
+        SkillRequired = Cooking:1,
         xpAward = Cooking:5,
         inputs
         {
@@ -351,6 +352,7 @@ module TraditionalPreservationFruitVegetables
         time = 80,
         category = Cooking,
         Tags = AnySurfaceCraft;Cooking,
+        SkillRequired = Cooking:1,
         xpAward = Cooking:5,
         inputs
         {

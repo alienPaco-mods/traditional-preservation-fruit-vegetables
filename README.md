@@ -1,4 +1,4 @@
-# Traditional Preservation (Fruits and Vegetables) — Build 42 prototype (v0.0.33)
+# Traditional Preservation (Fruits and Vegetables) — Build 42 prototype (v0.0.34)
 
 Vegetables kept the old way, without electricity. Built: **the root cellar** (vanilla vegetables keep by place, and
 potatoes, garlic, onions, sweet potatoes and pumpkins cure), **three storages** (Onion and Garlic Pole, Vegetable Crate (Hay), Vegetable Crate (Sand)) and garlic and onion **braids**, **the clamp** (roots kept outdoors under straw and soil through the winter), and **the kraut barrel** (cabbage and turnip soured in salt).
@@ -247,7 +247,7 @@ actions `TPPackTomatoPaste` and `TPSpoonTomatoPaste`; icons from `tools/build_fo
 
 Home egg pasta, the way noodles were made in farm kitchens: flour and eggs, rolled, cut and dried in the air.
 
-1. **Make Pasta Dough** (crafting, Cooking; a bowl and a spoon or other mixing utensil): **10 uses of flour and 2
+1. **Make Pasta Dough** (crafting, Cooking 1, as Roll and Cut; a bowl and a spoon or other mixing utensil): **10 uses of flour and 2
    eggs**, no water, make one **Pasta Dough**, one portion. It keeps 1 day, 2 to rotten.
 2. **Roll and Cut Pasta** (a rolling pin and a sharp knife): the dough becomes **Fresh Pasta**, 1 / 2 days. It is
    vanilla pasta to the game (`base:pasta`): vanilla's Place Pasta in a pot or saucepan takes one whole.

@@ -1,5 +1,8 @@
 # Changelog: Traditional Preservation (Fruits and Vegetables)
 
+## 0.0.34
+- Make Pasta Dough and Roll and Cut Pasta need Cooking 1, as tomato paste (user, 2026-12-14; 0.0.33 had no gate).
+
 ## 0.0.33
 - **Egg pasta, first part** (NewChains_Design section 6; user, 2026-12-14: always 2 eggs a portion, never spoils dried,
   one item): **Make Pasta Dough** (10 uses of flour, 2 eggs, a bowl and a mixing utensil), **Roll and Cut Pasta**
