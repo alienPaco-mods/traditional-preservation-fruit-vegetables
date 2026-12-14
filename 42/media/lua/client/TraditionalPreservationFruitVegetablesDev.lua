@@ -5,6 +5,7 @@ if not isDebugEnabled() then return end
 local M = TraditionalPreservationFruitVegetables
 local PlaceKeepingUI = require "TraditionalPreservationCore/PlaceKeepingUI"
 local Frost = require "TraditionalPreservationCore/Frost"
+local BulkBags = require "TraditionalPreservationCore/BulkBags"
 TPFV = {}
 
 local function say(text) print("[TPFV] " .. text) end
@@ -22,7 +23,7 @@ function TPFV.help()
     say("TPFV.frost(hours)     freeze every kept vegetable near you for hours (default 3): 12 h ruins one; 6 h makes kraut soft")
     say("TPFV.clamp()          the nearest clamp (within 5 tiles): earthed or not, its place and temperature, what it holds, sweating")
     say("TPFV.earth(on)        earth the nearest clamp up (true, the default) or take the soil down (false), at once")
-    say("TPFV.give(name, n)    spawn n of a vegetable (potato, cabbage...), sauerkraut, sauerTurnip, sauerKale, krautBrine, garlicBraid or onionBraid. TPFV.give() lists them")
+    say("TPFV.give(name, n)    spawn n of a vegetable (potato, cabbage...), sauerkraut, sauerTurnip, sauerKale, krautBrine, garlicBraid, onionBraid, pastaDough, freshPasta or driedPasta. TPFV.give() lists them")
     say("TPFV.kit(kind)        the things a test of kind needs; TPFV.kit(\"?\") lists the kinds")
     say("Weather, game speed and the Stone Hearth's commands are TP Core's: TPC.help()")
 end
@@ -236,7 +237,8 @@ end
 
 local GIVES = { sauerkraut = M.KRAUTS.cabbage.product, sauerTurnip = M.KRAUTS.turnip.product, sauerKale = M.KRAUTS.kale.product,
     garlicBraid = M.BRAIDS.garlic.braid, onionBraid = M.BRAIDS.onion.braid,
-    pasteCrock = M.CROCK, pasteCrockSealed = M.CROCK_SEALED, tomatoPaste = M.PASTE_PORTION }
+    pasteCrock = M.CROCK, pasteCrockSealed = M.CROCK_SEALED, tomatoPaste = M.PASTE_PORTION,
+    pastaDough = M.PASTA_DOUGH, freshPasta = M.FRESH_PASTA, driedPasta = M.DRIED_PASTA }
 for name, crop in pairs(M.CROPS) do GIVES[name] = crop.fullType end
 local GIVE_NAMES = {}
 for name in pairs(GIVES) do table.insert(GIVE_NAMES, name) end
@@ -335,6 +337,25 @@ local KITS = {
             add(inventory, "Base.Salt", 2)
             add(inventory, "Base.OilVegetable")
             add(inventory, "Base.Lard")
+        end,
+    },
+    pasta = {
+        about = "2 bags of flour, 24 eggs, a bowl, a spoon, a rolling pin and a kitchen knife to make and cut 12 "
+            .. "portions; 2 Fresh Pasta and a cooking pot to cook one at once; 10 Dried Pasta, 2 Paper Bags and a Pasta bag "
+            .. "of 2 portions to pack",
+        give = function(inventory)
+            add(inventory, "Base.Flour2", 2)
+            add(inventory, "Base.Egg", 24)
+            add(inventory, "Base.Bowl")
+            add(inventory, "Base.Spoon")
+            add(inventory, "Base.RollingPin")
+            add(inventory, "Base.KitchenKnife")
+            add(inventory, M.FRESH_PASTA, 2)
+            add(inventory, "Base.Pot")
+            add(inventory, M.DRIED_PASTA, 10)
+            add(inventory, M.PAPER_BAG, 2)
+            local bag = inventory:AddItem(M.PASTA_BAG)
+            for _, value in ipairs(BulkBags.VALUES) do bag[value[2]](bag, bag[value[1]](bag) * 2 / M.PASTA_BAG_PORTIONS) end
         end,
     },
     cellar = {

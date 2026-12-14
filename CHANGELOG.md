@@ -1,5 +1,12 @@
 # Changelog: Traditional Preservation (Fruits and Vegetables)
 
+## 0.0.33
+- **Egg pasta, first part** (NewChains_Design section 6; user, 2026-12-14: always 2 eggs a portion, never spoils dried,
+  one item): **Make Pasta Dough** (10 uses of flour, 2 eggs, a bowl and a mixing utensil), **Roll and Cut Pasta**
+  (rolling pin, sharp knife) to **Fresh Pasta** (1 / 2 days; vanilla's Place Pasta takes it), **Dried Pasta** (a
+  sixth of vanilla Pasta, never spoils) and **Pack Pasta** (loose portions into part bags, then a Paper Bag each 6:
+  a vanilla Pasta at that many sixths). Icons are vanilla's for now. Console `TPFV.kit("pasta")`; `test_pasta`.
+
 ## 0.0.32
 - The kraut barrel's band and keep line say keeping as TP Core's keeping times (`UI.keepTime`): "keeps about 5
   months, 20 days here".

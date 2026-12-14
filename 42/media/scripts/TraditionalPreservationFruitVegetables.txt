@@ -251,4 +251,116 @@ module TraditionalPreservationFruitVegetables
             Base.SaucepanCopper = TraditionalPreservationFruitVegetables.SaucepanCopperScorchedTomatoPaste,
         }
     }
+
+    /* Egg pasta (TraditionalPreservationFruitVegetablesPasta.lua; NewChains_Design section 6): a portion is 10 uses of
+       flour and 2 eggs, one vanilla Place Pasta's worth. Each holds a sixth of vanilla Pasta's food (a use of flour is
+       a portion, the dish holds the food); the eggs' food is not carried, as vanilla's pot keeps its own. Pasta Dough
+       and Fresh Pasta keep 1 day fresh, 2 to rotten; Dried Pasta never spoils and packs into a vanilla Pasta bag. */
+    item PastaDough
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.5,
+        Icon = Dough,
+        DangerousUncooked = true,
+        DaysFresh = 1,
+        DaysTotallyRotten = 2,
+        HungerChange = -10.0,
+        UnhappyChange = 7,
+        Calories = 560.0,
+        Carbohydrates = 109.33,
+        Lipids = 2.67,
+        Proteins = 18.67,
+        FoodType = Pasta,
+        StaticModel = BreadDough,
+        WorldStaticModel = BreadDough,
+        Tooltip = Tooltip_TraditionalPreservationFruitVegetables_PastaDough,
+    }
+
+    item FreshPasta
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.5,
+        Icon = SpagettiRaw,
+        DangerousUncooked = true,
+        DaysFresh = 1,
+        DaysTotallyRotten = 2,
+        HungerChange = -10.0,
+        UnhappyChange = 7,
+        Calories = 560.0,
+        Carbohydrates = 109.33,
+        Lipids = 2.67,
+        Proteins = 18.67,
+        EvolvedRecipe = Soup:10;Stew:10,
+        FoodType = Pasta,
+        StaticModel = Pasta,
+        WorldStaticModel = Pasta,
+        Tags = base:pasta,
+        Tooltip = Tooltip_TraditionalPreservationFruitVegetables_FreshPasta,
+    }
+
+    item DriedPasta
+    {
+        DisplayCategory = Food,
+        EatType = EatOffStick,
+        ItemType = base:food,
+        Weight = 0.33,
+        Icon = SpagettiRaw,
+        HungerChange = -10.0,
+        ThirstChange = 10.0,
+        UnhappyChange = 7,
+        Calories = 560.0,
+        Carbohydrates = 109.33,
+        Lipids = 2.67,
+        Proteins = 18.67,
+        CustomEatSound = EatingCrispy,
+        EvolvedRecipe = Soup:10;Stew:10,
+        FoodType = Pasta,
+        StaticModel = Pasta,
+        WorldStaticModel = Pasta,
+        Tags = base:pasta;base:driedfood,
+        Tooltip = Tooltip_TraditionalPreservationFruitVegetables_DriedPasta,
+    }
+
+    /* Flour and eggs worked into a dough in a bowl: no water, the eggs wet it. Open to every cook. */
+    craftRecipe MakePastaDough
+    {
+        timedAction = MixingBowl,
+        time = 50,
+        category = Cooking,
+        Tags = AnySurfaceCraft;Cooking,
+        xpAward = Cooking:5,
+        inputs
+        {
+            item 1 tags[base:mixingutensil] mode:keep flags[MayDegradeVeryLight],
+            item 1 [Base.Bowl;Base.ClayBowl] mode:keep,
+            item 10 tags[base:flour],
+            item 2 tags[base:egg] flags[IsUncookedFoodItem;ItemCount],
+        }
+        outputs
+        {
+            item 1 TraditionalPreservationFruitVegetables.PastaDough,
+        }
+    }
+
+    /* The dough rolled thin and cut: cook it at once (vanilla Place Pasta takes it) or hang it to dry. */
+    craftRecipe RollAndCutPasta
+    {
+        timedAction = MixingBowl,
+        time = 80,
+        category = Cooking,
+        Tags = AnySurfaceCraft;Cooking,
+        xpAward = Cooking:5,
+        inputs
+        {
+            item 1 [Base.RollingPin] mode:keep flags[MayDegrade],
+            item 1 tags[base:sharpknife] mode:keep flags[MayDegradeLight],
+            item 1 [TraditionalPreservationFruitVegetables.PastaDough] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 TraditionalPreservationFruitVegetables.FreshPasta,
+        }
+    }
 }

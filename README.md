@@ -1,4 +1,4 @@
-# Traditional Preservation (Fruits and Vegetables) — Build 42 prototype (v0.0.32)
+# Traditional Preservation (Fruits and Vegetables) — Build 42 prototype (v0.0.33)
 
 Vegetables kept the old way, without electricity. Built: **the root cellar** (vanilla vegetables keep by place, and
 potatoes, garlic, onions, sweet potatoes and pumpkins cure), **three storages** (Onion and Garlic Pole, Vegetable Crate (Hay), Vegetable Crate (Sand)) and garlic and onion **braids**, **the clamp** (roots kept outdoors under straw and soil through the winter), and **the kraut barrel** (cabbage and turnip soured in salt).
@@ -242,6 +242,25 @@ A crock in a glass jar is a *Jar of Tomato Paste*. Code: `shared/TraditionalPres
 (the rules, `M.packPaste`, `M.spoonOut`, `M.PASTE_KEEPER`), `client/...PasteUI.lua` (the menus, the cauldron's notes),
 actions `TPPackTomatoPaste` and `TPSpoonTomatoPaste`; icons from `tools/build_food_icons.py`. Console:
 `TPFV.kit("paste")`, `TPFV.give("pasteCrock")`.
+
+## Egg pasta
+
+Home egg pasta, the way noodles were made in farm kitchens: flour and eggs, rolled, cut and dried in the air.
+
+1. **Make Pasta Dough** (crafting, Cooking; a bowl and a spoon or other mixing utensil): **10 uses of flour and 2
+   eggs**, no water, make one **Pasta Dough**, one portion. It keeps 1 day, 2 to rotten.
+2. **Roll and Cut Pasta** (a rolling pin and a sharp knife): the dough becomes **Fresh Pasta**, 1 / 2 days. It is
+   vanilla pasta to the game (`base:pasta`): vanilla's Place Pasta in a pot or saucepan takes one whole.
+3. **Dried Pasta**: one portion that never spoils, a sixth of a vanilla bag of Pasta (560 kcal; vanilla's pot holds
+   its own food, so the eggs' food is not carried). Drying on the Drying Frame comes next.
+4. **Pack Pasta** on loose Dried Pasta: every loose portion carried goes into vanilla Pasta bags, part bags topped
+   up first (the fullest first), then an empty **Paper Bag** each further 6. A bag of 4 portions is a vanilla Pasta
+   holding four sixths of its food, and merges with TP Core's Add to.
+
+A portion is 10 uses of flour, the same as a vanilla bread dough, so pasta is as rich as bread from the same flour.
+Code: `shared/TraditionalPreservationFruitVegetablesPasta.lua` (`M.pastaPackPlan`, `M.packPasta`), `client/...PastaUI.lua`
+(the Pack Pasta row), action `TPPackPasta`; the items and recipes in the script. Console: `TPFV.kit("pasta")`,
+`TPFV.give("driedPasta")`.
 
 ## Rebuilding the tileset
 
