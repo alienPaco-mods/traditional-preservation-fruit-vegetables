@@ -159,6 +159,46 @@ check("a shut room: no drying, and wet it rots in its 2 days", piece.dried == 0 
 ledger = ledgerAt()
 piece = kind.piece(freshItem(0.5, 6), "Open", 0, ledger)
 check("a half-day-old piece taken down at a quarter dry hangs again where it stopped", piece.kept == 12 and piece.dried == 6)
+-- Away from the frame (it unloaded): one look after a long stretch replays the ledger's hourly history (Core's
+-- Weather.replay), so it comes out as hour by hour looks do (user, 2026-12-15).
+local held = ModData.getOrCreate(M.MOD_DATA_KEY)
+local function away(rates, everyHour)
+    held.ledger, held.history = ledgerAt(), nil
+    local hung = kind.piece(freshItem(0), "Open", 0, held.ledger)
+    for h, rate in ipairs(rates) do
+        held.ledger[M.PASTA_PROCESS .. "Open"] = held.ledger[M.PASTA_PROCESS .. "Open"] + rate
+        held.ledger.lastHour = h
+        Weather.noteHistory(h)
+        if (everyHour or h == #rates) and not kind.finished(hung) then kind.update(hung, "Open", h, nil, nil, nil) end
+    end
+    return hung
+end
+local function hours(first, rate1, second, rate2)
+    local rates = {}
+    for h = 1, first do rates[h] = rate1 end
+    for h = first + 1, first + second do rates[h] = rate2 end
+    return rates
+end
+local stalled, stalledHourly = away(hours(72, 0, 24, 1)), away(hours(72, 0, 24, 1), true)
+check("away 4 days, 3 stalled then 1 drying, one look: rotten, as hour by hour", M.pastaRotten(stalled)
+    and M.pastaRotten(stalledHourly) and M.pastaOutputType(stalled) == M.FRESH_PASTA)
+local dried, driedHourly = away(hours(24, 1, 72, 0)), away(hours(24, 1, 72, 0), true)
+check("away 4 days, 1 drying then 3 hanging dry, one look: dry, as hour by hour", kind.finished(dried)
+    and not M.pastaRotten(dried) and M.pastaOutputType(dried) == M.PASTA and near(dried.kept, driedHourly.kept, 0.01))
+local mixed = {}
+for h = 1, 60 do mixed[h] = (h % 3 == 0) and 0 or 0.7 end
+local once, hourly = away(mixed), away(mixed, true)
+check("the same weather, one look or a look an hour: the same drying and keeping", near(once.dried, hourly.dried, 0.01)
+    and near(once.kept, hourly.kept, 0.01) and M.pastaRotten(once) == M.pastaRotten(hourly))
+held.history = nil
+check("no history (a stretch older than it): one stretch as before", (function()
+    held.ledger = ledgerAt()
+    local hung = kind.piece(freshItem(0), "Open", 0, held.ledger)
+    held.ledger[M.PASTA_PROCESS .. "Open"] = 24
+    kind.update(hung, "Open", 96, nil, nil, nil)
+    return near(hung.dried, 24) and near(hung.kept, 96 / 3, 0.01)
+end)())
+
 local looks = { { dried = 24, kept = 8 }, { dried = 10, kept = 6 } }
 check("a spot shows wet while any is wet, dry when all are, rotten if any rotted",
     kind.spot(looks) == 0 and kind.spot({ looks[1] }) == 1 and kind.spot({ looks[1], { dried = 2, kept = 48 } }) == 2)

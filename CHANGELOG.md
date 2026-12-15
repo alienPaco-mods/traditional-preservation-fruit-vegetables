@@ -1,5 +1,10 @@
 # Changelog: Traditional Preservation (Fruits and Vegetables)
 
+## 0.0.39
+- **Pasta on the frame replays time away hour by hour** (Core's weather history): stalled then dried rots, dried then
+  left hanging stays dry, as hour by hour looks; by a fire it keeps one stretch. test_pasta covers both and the
+  fallback past the history.
+
 ## 0.0.38
 - **Dried pasta is vanilla Pasta** (user, 2026-12-14): taken down dry from the Drying Frame a portion is a vanilla
   Pasta holding a sixth of a full one's food (`M.pastaOf`), and TP Core's Add to puts them together up to 6. No bag

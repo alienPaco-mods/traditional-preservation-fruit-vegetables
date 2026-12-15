@@ -102,10 +102,9 @@ function M.pastaRate(piece, ledger, now)
     return ledger[M.PASTA_PROCESS .. M.pastaLedgerPlace(piece.place) .. "Rate"] or 0
 end
 
--- Brings a hanging piece up to now (Core's Rack.update); returns whether it dried at all. Its kept hours grow by the
--- stretch times the mean of its wetness squared over it (from the wetness at its start to its end), so one long
--- catch-up counts as many short looks; a dry piece keeps no more.
-local function updatePiece(piece, place, now, _, ledger, fireside)
+-- One stretch of a hanging piece up to now; returns whether it dried at all. Its kept hours grow by the stretch times
+-- the mean of its wetness squared over it (from the wetness at its start to its end); a dry piece keeps no more.
+local function stepPiece(piece, place, now, ledger, fireside)
     ledger = M.fillPastaLedger(ledger or M.getLedger())
     place = M.pastaLedgerPlace(place)
     piece.place = place
@@ -128,6 +127,20 @@ local function updatePiece(piece, place, now, _, ledger, fireside)
     piece.dried = piece.dried + gain
     return gain > 0
 end
+
+-- Brings a hanging piece up to now (Core's Rack.update). Away from a fire, a long stretch (the frame unloaded) is
+-- replayed hour by hour from the ledger's history (Core's Weather.replay; user, 2026-12-15), so one that stalled and
+-- then dried rots as it would have, and one that dried and then hung on stays dry. Stops at done or rotten.
+local function updatePiece(piece, place, now, _, ledger, fireside)
+    if ledger or fireside or piece.firePlace or not piece.seen then return stepPiece(piece, place, now, ledger, fireside) end
+    local moved = false
+    Weather.replay(M.MOD_DATA_KEY, piece.seen, now, function(hour)
+        moved = stepPiece(piece, place, hour) or moved
+        return piece.dried < M.PASTA_DRY_HOURS and not M.pastaRotten(piece)
+    end)
+    return moved
+end
+Weather.keepHistory(M.MOD_DATA_KEY, { M.PASTA_PROCESS })
 
 function M.pastaRotten(piece)
     return piece.kept >= M.PASTA_ROTTEN_HOURS and piece.dried < M.PASTA_DRY_HOURS
