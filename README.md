@@ -1,4 +1,4 @@
-# Traditional Preservation (Fruits and Vegetables) — Build 42 prototype (v0.0.39)
+# Traditional Preservation (Fruits and Vegetables) — Build 42 prototype (v0.0.40)
 
 Vegetables kept the old way, without electricity. Built: **the root cellar** (vanilla vegetables keep by place, and
 potatoes, garlic, onions, sweet potatoes and pumpkins cure), **three storages** (Onion and Garlic Pole, Vegetable Crate (Hay), Vegetable Crate (Sand)) and garlic and onion **braids**, **the clamp** (roots kept outdoors under straw and soil through the winter), and **the kraut barrel** (cabbage and turnip soured in salt).
@@ -258,7 +258,7 @@ Home egg pasta, the way noodles were made in farm kitchens: flour and eggs, roll
    outside air slows it from 60 percent humidity to nothing at 90; rain stops it on an open frame. While wet it keeps
    Fresh Pasta's 2 days, its hours counting by how wet it still is, squared: a day at full speed spends about 8 of the
    48. The frame shows it draped over the rails, yellow while wet, cream when dry, grey-green rotten. Taken down early
-   it is Fresh Pasta that goes on drying where it stopped when hung again. While you are away (the station unloaded) the frame's time is replayed hour by hour from the last 10 days of weather, so whether it dried or spoiled first comes out as if you had watched it; a fire beside it counts as one stretch.
+   it is Fresh Pasta that goes on drying where it stopped when hung again. While you are away (the station unloaded) the frame's time is replayed hour by hour from the last 10 days of weather, so whether it dried or spoiled first comes out as if you had watched it; by a fire, the fire's hours until its fuel ran out, then the room's.
 4. Taken down dry it is a vanilla **Pasta** holding one portion: a sixth of a full one's food (560 kcal; vanilla's
    pot holds its own food, so the eggs' food is not carried). It never spoils, as vanilla's.
 5. TP Core's **Add to** puts portions together, up to a full Pasta of 6.

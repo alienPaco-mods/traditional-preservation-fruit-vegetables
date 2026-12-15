@@ -190,6 +190,24 @@ for h = 1, 60 do mixed[h] = (h % 3 == 0) and 0 or 0.7 end
 local once, hourly = away(mixed), away(mixed, true)
 check("the same weather, one look or a look an hour: the same drying and keeping", near(once.dried, hourly.dried, 0.01)
     and near(once.kept, hourly.kept, 0.01) and M.pastaRotten(once) == M.pastaRotten(hourly))
+-- By a banked fire in a shut room (Embers, 24 C here: 0.65 an hour) whose fuel ran out at hour 30, then still air.
+local function byFire(everyHour)
+    held.ledger, held.history = ledgerAt(), nil
+    held.ledger.temperature = 5
+    local hung = kind.piece(freshItem(0), "Sheltered", 0, held.ledger)
+    local fire = { place = "Embers", untilHour = 30 }
+    kind.update(hung, "Sheltered", 0, nil, nil, fire)
+    for h = 1, 96 do
+        held.ledger.lastHour = h
+        Weather.noteHistory(h)
+        if (everyHour or h == 96) and not kind.finished(hung) then kind.update(hung, "Sheltered", h, nil, nil, everyHour and h < 30 and fire or nil) end
+    end
+    return hung
+end
+local fireOnce, fireHourly = byFire(), byFire(true)
+check("by a fire that went out while away: one look as hour by hour (dried 19.5 by the fire, then wet in still air)",
+    near(fireOnce.dried, 19.5, 0.01) and near(fireOnce.dried, fireHourly.dried, 0.01) and near(fireOnce.kept, fireHourly.kept, 0.3)
+    and fireOnce.kept < 20)
 held.history = nil
 check("no history (a stretch older than it): one stretch as before", (function()
     held.ledger = ledgerAt()

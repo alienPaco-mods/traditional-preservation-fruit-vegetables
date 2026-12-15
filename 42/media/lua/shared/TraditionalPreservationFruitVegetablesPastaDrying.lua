@@ -128,14 +128,20 @@ local function stepPiece(piece, place, now, ledger, fireside)
     return gain > 0
 end
 
--- Brings a hanging piece up to now (Core's Rack.update). Away from a fire, a long stretch (the frame unloaded) is
--- replayed hour by hour from the ledger's history (Core's Weather.replay; user, 2026-12-15), so one that stalled and
--- then dried rots as it would have, and one that dried and then hung on stays dry. Stops at done or rotten.
+-- Brings a hanging piece up to now (Core's Rack.update). A long stretch (the frame unloaded) is replayed hour by hour
+-- from the ledger's history (Core's Weather.replay; user, 2026-12-15), so one that stalled and then dried rots as it
+-- would have, and one that dried and then hung on stays dry. By a fire each hour keeps the fire noted at the last
+-- look until its fuel ran out, then the place's own hours (Fireside.catchUp by the hour). Stops at done or rotten.
 local function updatePiece(piece, place, now, _, ledger, fireside)
-    if ledger or fireside or piece.firePlace or not piece.seen then return stepPiece(piece, place, now, ledger, fireside) end
+    if ledger or not piece.seen then return stepPiece(piece, place, now, ledger, fireside) end
+    local noted = piece.firePlace and { place = piece.firePlace, untilHour = piece.fireUntil } or nil
     local moved = false
     Weather.replay(M.MOD_DATA_KEY, piece.seen, now, function(hour)
-        moved = stepPiece(piece, place, hour) or moved
+        if hour == now then
+            moved = stepPiece(piece, place, now, nil, fireside) or moved
+            return
+        end
+        moved = stepPiece(piece, noted and noted.place and piece.placeWithoutFire or place, hour, nil, noted) or moved
         return piece.dried < M.PASTA_DRY_HOURS and not M.pastaRotten(piece)
     end)
     return moved
