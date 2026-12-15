@@ -168,4 +168,11 @@ local function dropJudge(rack, hanger, place, items)
         cells = Holds.filledCells({ share = share(count + #take, takeWeight) }) - Holds.filledCells({ share = share(count, weight) }) }
 end
 
-CoreRackUI.kind(M.PASTA_DRY_KIND, { view = view, hangGroups = hangGroups, dropJudge = dropJudge, waitText = waitText })
+-- Pasta Dough dragged onto a rack: a step short, roll and cut it first (Core's refuseItem).
+local function refuseItem(item)
+    if item:getFullType() == M.PASTA_DOUGH then return getText(KEY .. "PastaRollFirst") end
+    return nil
+end
+
+CoreRackUI.kind(M.PASTA_DRY_KIND, { view = view, hangGroups = hangGroups, dropJudge = dropJudge, waitText = waitText,
+    refuseItem = refuseItem })

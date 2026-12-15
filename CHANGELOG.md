@@ -1,5 +1,9 @@
 # Changelog: Traditional Preservation (Fruits and Vegetables)
 
+## 0.0.41
+- **Pasta Dough dragged onto a rack says *Roll and cut it first: only Fresh Pasta hangs*** (Core's `refuseItem`; it
+  read the stomach kind's "salt it first").
+
 ## 0.0.40
 - **Pasta by a fire replays time away hour by hour too**: the fire's hours until its noted fuel ran out, then the
   room's own (a shut room's still air dries nothing), as hour by hour looks; test_pasta checks it.
