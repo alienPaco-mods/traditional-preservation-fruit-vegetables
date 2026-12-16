@@ -7,11 +7,13 @@
   "TraditionalPreservationFruitVegetables.CrockOfTomatoPaste": "Crock of Tomato Paste",
   "TraditionalPreservationFruitVegetables.CrockOfTomatoPasteSealed": "Crock of Tomato Paste (Sealed)",
   "TraditionalPreservationFruitVegetables.TomatoPaste": "Tomato Paste",
-  "TraditionalPreservationFruitVegetables.PotOfScorchedTomatoPaste": "Pot of Scorched Tomato Paste",
-  "TraditionalPreservationFruitVegetables.PotForgedScorchedTomatoPaste": "Forged Pot of Scorched Tomato Paste",
-  "TraditionalPreservationFruitVegetables.SaucepanScorchedTomatoPaste": "Saucepan of Scorched Tomato Paste",
-  "TraditionalPreservationFruitVegetables.SaucepanCopperScorchedTomatoPaste": "Copper Saucepan of Scorched Tomato Paste",
+  "TraditionalPreservationFruitVegetables.PotOfScorchedTomatoPaste": "Scorched Pot",
+  "TraditionalPreservationFruitVegetables.PotForgedScorchedTomatoPaste": "Scorched Forged Pot",
+  "TraditionalPreservationFruitVegetables.SaucepanScorchedTomatoPaste": "Scorched Saucepan",
+  "TraditionalPreservationFruitVegetables.SaucepanCopperScorchedTomatoPaste": "Scorched Copper Saucepan",
   "TraditionalPreservationFruitVegetables.PastaDough": "Pasta Dough",
   "TraditionalPreservationFruitVegetables.FreshPasta": "Fresh Pasta",
-  "TraditionalPreservationFruitVegetables.DriedPasta": "Dried Pasta"
+  "TraditionalPreservationFruitVegetables.DriedPasta": "Dried Pasta",
+  "TraditionalPreservationFruitVegetables.BeetPulp": "Beet Pulp",
+  "TraditionalPreservationFruitVegetables.BottleOfBeetSyrup": "Bottle of Beet Syrup"
 }

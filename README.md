@@ -197,8 +197,8 @@ salted and packed into clay, a spoonful at a time all winter. All year round, no
    saucepan. Or **Put Tomatoes in the Cauldron** on a Stone Hearth with TP Core's Forged Cauldron, up to 400.
 2. **Cook it down**: kept steaming **3 hours** on any stove or fire it cooks down to **Tomato Paste (Cooked)**,
    **a fifth of the pulp**: 10 tomatoes in a pot make 0.3 L, two portions. In a pot or
-   saucepan, **2 hours more scorches it**: the vessel becomes a *Pot of Scorched Tomato Paste* (and so on), and
-   **Scrape Out Scorched Tomato Paste** gives it back. The cauldron never scorches; fill a pot from it to pack. Pour
+   saucepan, **2 hours more scorches it**: the vessel becomes a *Scorched Pot* (and so on), and
+   **Scrape Out the Scorched Pan** gives it back. The cauldron never scorches; fill a pot from it to pack. Pour
    five pots (50 tomatoes) fill a crock.
    A salt-crust crock may take a cap on an addition (a whole cap, 3 uses), and is a sealed crock from then on, its
    share of keeping used carried over; a sealed crock needs a fresh cap (1 use) every time. The cap's food goes into the portions (it is eaten with the
@@ -242,6 +242,34 @@ A crock in a glass jar is a *Jar of Tomato Paste*. Code: `shared/TraditionalPres
 (the rules, `M.packPaste`, `M.spoonOut`, `M.PASTE_KEEPER`), `client/...PasteUI.lua` (the menus, the cauldron's notes),
 actions `TPPackTomatoPaste` and `TPSpoonTomatoPaste`; icons from `tools/build_food_icons.py`. Console:
 `TPFV.kit("paste")`, `TPFV.give("pasteCrock")`.
+
+## Beet syrup
+
+The Rhineland's *Rübenkraut*: sugar beets cooked, pressed and the juice boiled down to a dark syrup
+(`TraditionalPreservationFruitVegetablesSyrup.lua`). Sugar beet is a white root, about 18% sugar.
+
+- **The beet** is corrected to a modern sugar beet: **150 kcal, 36 g carbohydrate, 3 g protein** (vanilla 24 / 3 / 0),
+  set on its script as the save loads; hunger and weight stay vanilla's. Beets made before keep their old food.
+1. **Put Beets in a Pot** (a beet's right-click menu, a row per empty cooking pot or saucepan, One or All; or the pot's
+   own menu) or **Put Beets in the Cauldron** (the Stone Hearth's menu): Cooking 1. Each beet goes in chopped with
+   **0.15 L of clean water** from the containers carried, as 0.15 L of **Beet Mash (Raw)**: 10 to a pot (1.5 L), 4 to
+   a saucepan, 400 to the cauldron (60 L). No clean water carried, no row. Raw mash goes off when its oldest beet
+   would have.
+2. Kept steaming **2 hours** it is **Beet Mash**, which stays in its vessel.
+3. **Press Beet Mash** (the pot's right-click menu, or the Stone Hearth's for the cauldron) through a carried
+   Cheesecloth, Dish Cloth, Ripped Sheets or Sheet (kept): the same volume of **Beet Juice** stays in the vessel, and
+   **Beet Pulp** comes out, 2 a pot batch (80 from a full cauldron): pale pressed shreds, trough feed (a Vegetables
+   food the animals take), not eaten. Cooking XP 2.
+4. Kept steaming **3 hours** the juice cooks down to **Beet Syrup**, a fifth of it: 10 beets make 0.3 L, about 1,100
+   kcal. In a pot or saucepan **2 hours more scorches it** (a *Scorched Pot*, as tomato paste; **Scrape Out the
+   Scorched Pan** gives the pot back). The cauldron never scorches.
+5. **Bottle Beet Syrup** (a recipe): an empty bottle (the bottles vinegar goes into) and **0.3 L** of syrup from a pot
+   or saucepan (fill one from the cauldron first) make a **Bottle of Beet Syrup**: Maple Syrup's size, 45 uses, 1,100
+   kcal. It is sugar to vanilla's recipes (`base:sugar`, taken by uses), sweetens hot drinks, toast, oatmeal,
+   pancakes and ice cream, and can be drunk from. It keeps about a year anywhere. Used up any way (a craft, a dish,
+   drunk) it leaves an empty **Crafted Bottle** (its `ReplaceOnUse`, as vanilla's Mayonnaise leaves its jar).
+
+`TPFV.kit("syrup")`, `TPFV.give("beetSyrup")`, `TPFV.give("beetPulp")`.
 
 ## Egg pasta
 

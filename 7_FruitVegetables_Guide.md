@@ -16,10 +16,11 @@
 8. Sauerkraut
 9. Tomato Paste
 10. Egg Pasta
-11. How Long It Keeps
-12. Places and Seasons
-13. Tips and Troubleshooting
-14. Sandbox Settings
+11. Beet Syrup
+12. How Long It Keeps
+13. Places and Seasons
+14. Tips and Troubleshooting
+15. Sandbox Settings
 
 ---
 
@@ -230,7 +231,7 @@ The Sicilian *'strattu* and the Balkan *salça*: tomatoes cooked down at the fir
 3. **Add to the Crock** later: 1 salt however much it adds, and 1 use of oil or fat on a sealed crock.
 4. **Spoon Out Tomato Paste** a portion at a time. The last spoonful gives the vessel back.
 
-**Scrape Out Scorched Tomato Paste** gives a scorched pot back, and **Empty the Crock** a rotten crock's vessel. Dairy's **Clarified Butter** and Fish and Meat's **Tallow** cap a crock too.
+**Scrape Out the Scorched Pan** gives a scorched pot back, and **Empty the Crock** a rotten crock's vessel. Dairy's **Clarified Butter** and Fish and Meat's **Tallow** cap a crock too.
 
 ---
 
@@ -259,7 +260,19 @@ Wet pasta that isn't drying spoils in 2 days. Drying slows that: a day of good d
 
 ---
 
-## 11. How Long It Keeps
+## 11. Beet Syrup
+
+Sugar beets cooked, pressed and boiled down to a dark syrup that sweetens like sugar. Cooking 1.
+
+1. **Put Beets in a Pot** (or **in the Cauldron**). Each beet goes in with 0.15 L of clean water from what you carry: 10 beets to a pot, 400 to the cauldron.
+2. Keep it steaming **2 hours**: Beet Mash.
+3. **Press Beet Mash** through a carried cloth. The juice stays in the pot; 2 **Beet Pulp** come out, feed for the troughs.
+4. Keep the juice steaming **3 hours**: Beet Syrup, a fifth of it (0.3 L from 10 beets). In a pot, 2 hours more scorches it.
+5. **Bottle Beet Syrup** into an empty bottle: a **Bottle of Beet Syrup**, 1,100 kcal. Recipes take it as sugar, and it keeps about a year. An empty bottle comes back once it is used up.
+
+A sugar beet is now worth 150 kcal, about a modern beet's.
+
+## 12. How Long It Keeps
 
 Vegetables are in chapter 4.
 
@@ -285,7 +298,7 @@ A powered freezer keeps a crock for good.
 
 ---
 
-## 12. Places and Seasons
+## 13. Places and Seasons
 
 Everything here goes by the temperature of the place it is in. The places themselves are in the Core guide.
 
@@ -301,7 +314,7 @@ Everything here goes by the temperature of the place it is in. The places themse
 
 ---
 
-## 13. Tips and Troubleshooting
+## 14. Tips and Troubleshooting
 
 - **Cure potatoes in a mild room first**, then carry them down.
 - **Everything down before the first hard frost**, or by the fire. Leeks and kale can stay.
@@ -323,7 +336,7 @@ Everything here goes by the temperature of the place it is in. The places themse
 
 ---
 
-## 14. Sandbox Settings
+## 15. Sandbox Settings
 
 Under **Traditional Preservation (Fruits and Vegetables)**:
 

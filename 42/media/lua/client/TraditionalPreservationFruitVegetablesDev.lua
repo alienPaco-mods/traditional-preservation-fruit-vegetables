@@ -22,7 +22,7 @@ function TPFV.help()
     say("TPFV.frost(hours)     freeze every kept vegetable near you for hours (default 3): 12 h ruins one; 6 h makes kraut soft")
     say("TPFV.clamp()          the nearest clamp (within 5 tiles): earthed or not, its place and temperature, what it holds, sweating")
     say("TPFV.earth(on)        earth the nearest clamp up (true, the default) or take the soil down (false), at once")
-    say("TPFV.give(name, n)    spawn n of a vegetable (potato, cabbage...), sauerkraut, sauerTurnip, sauerKale, krautBrine, garlicBraid, onionBraid, pastaDough, freshPasta or driedPasta. TPFV.give() lists them")
+    say("TPFV.give(name, n)    spawn n of a vegetable (potato, cabbage...), sauerkraut, sauerTurnip, sauerKale, krautBrine, garlicBraid, onionBraid, pastaDough, freshPasta, driedPasta, beetSyrup (a Bottle of Beet Syrup) or beetPulp. TPFV.give() lists them")
     say("TPFV.kit(kind)        the things a test of kind needs; TPFV.kit(\"?\") lists the kinds")
     say("Weather, game speed and the Stone Hearth's commands are TP Core's: TPC.help()")
 end
@@ -237,7 +237,7 @@ end
 local GIVES = { sauerkraut = M.KRAUTS.cabbage.product, sauerTurnip = M.KRAUTS.turnip.product, sauerKale = M.KRAUTS.kale.product,
     garlicBraid = M.BRAIDS.garlic.braid, onionBraid = M.BRAIDS.onion.braid,
     pasteCrock = M.CROCK, pasteCrockSealed = M.CROCK_SEALED, tomatoPaste = M.PASTE_PORTION,
-    pastaDough = M.PASTA_DOUGH, freshPasta = M.FRESH_PASTA }
+    pastaDough = M.PASTA_DOUGH, freshPasta = M.FRESH_PASTA, beetSyrup = M.SYRUP_BOTTLE, beetPulp = M.BEET_PULP }
 for name, crop in pairs(M.CROPS) do GIVES[name] = crop.fullType end
 local GIVE_NAMES = {}
 for name in pairs(GIVES) do table.insert(GIVE_NAMES, name) end
@@ -336,6 +336,31 @@ local KITS = {
             add(inventory, "Base.Salt", 2)
             add(inventory, "Base.OilVegetable")
             add(inventory, "Base.Lard")
+        end,
+    },
+    syrup = {
+        about = "beet syrup: 20 Sugar Beets, 3 Water Bottles of clean water (3 L: 20 beets' water), a cooking pot and a "
+            .. "saucepan, a Cheesecloth to press through, 2 empty Crafted Bottles to fill; a Bottle of Beet Syrup to try "
+            .. "in a recipe (its bottle comes back once used up)",
+        give = function(inventory)
+            add(inventory, M.SUGAR_BEET, 20)
+            for _ = 1, 3 do
+                local bottle = inventory:AddItem("Base.WaterBottle")
+                local fluid = bottle and bottle:getFluidContainer()
+                if fluid then
+                    fluid:Empty()
+                    fluid:addFluid("Water", fluid:getCapacity())
+                end
+            end
+            add(inventory, "Base.Pot")
+            add(inventory, "Base.Saucepan")
+            add(inventory, "Base.Cheesecloth")
+            for _ = 1, 2 do
+                local bottle = inventory:AddItem("Base.BottleCrafted")
+                local fluid = bottle and bottle:getFluidContainer()
+                if fluid then fluid:Empty() end
+            end
+            add(inventory, M.SYRUP_BOTTLE)
         end,
     },
     pasta = {

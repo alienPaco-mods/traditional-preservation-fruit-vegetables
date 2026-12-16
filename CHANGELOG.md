@@ -1,5 +1,27 @@
 # Changelog: Traditional Preservation (Fruits and Vegetables)
 
+## 0.0.42
+- **Beet syrup** (NewChains Route A, user 2026-12-16; mock `art/beet_syrup_mock.png`). New module
+  `TraditionalPreservationFruitVegetablesSyrup.lua`, UI `TraditionalPreservationFruitVegetablesSyrupUI.lua`, action
+  `TPPressBeetMash`, icons from `tools/syrup_art.py`.
+  - **The Sugar Beet's food** is a modern beet's: 150 kcal, 36 g carbohydrate, 3 g protein (vanilla 24 / 3 / 0);
+    hunger and weight vanilla's. Beets made before keep their old food.
+  - **Put Beets in a Pot** (a beet's or a pot's menu) or **in the Cauldron** (Stone Hearth): each beet with 0.15 L of
+    clean water from the containers carried, as 0.15 L of Beet Mash (Raw); Cooking 1. Raw mash goes off when its
+    oldest beet would have.
+  - Steaming 2 h: **Beet Mash**. **Press Beet Mash** through a carried cloth (Cheesecloth, Dish Cloth, Ripped Sheets,
+    Sheet; kept): the same volume of **Beet Juice** stays, **Beet Pulp** comes out (2 a pot batch, 80 a full cauldron;
+    trough feed, a Vegetables food, not eaten).
+  - Steaming 3 h more: **Beet Syrup**, a fifth (10 beets: 0.3 L, about 1,100 kcal). In a pot 2 h more scorches it, as
+    tomato paste; the cauldron never.
+  - **Bottle Beet Syrup** (recipe): an empty bottle and 0.3 L of syrup make a **Bottle of Beet Syrup** (45 uses, 1,100
+    kcal, tag `base:sugar`: vanilla's sugar recipes take it; sweetens hot drinks, toast, oatmeal, pancakes; keeps about
+    a year). Used up any way (a craft, a dish, drunk) it leaves an empty Crafted Bottle (`ReplaceOnUse`, as
+    vanilla's Mayonnaise jar).
+- The scorched vessels are named for both: **Scorched Pot** (Forged Pot, Saucepan, Copper Saucepan), **Scrape Out the
+  Scorched Pan** (ids unchanged).
+- Console: `TPFV.kit("syrup")`, `TPFV.give("beetSyrup")`, `TPFV.give("beetPulp")`.
+
 ## 0.0.41
 - **Pasta Dough dragged onto a rack says *Roll and cut it first: only Fresh Pasta hangs*** (Core's `refuseItem`; it
   read the stomach kind's "salt it first").

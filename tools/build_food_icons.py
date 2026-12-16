@@ -7,7 +7,8 @@ oil or fat (a thin pale band over the paste). A spooned portion of Tomato Paste 
 tip, painted from nothing (WIP/TPCore/art/tomato_paste_blob_mock.py, B, user 2026-12-11), in the same dark brick red. Approved mock: WIP/TPCore/art/tomato_paste_mock.py (user, 2026-11-27: "a darker
 red, it's too bloodlike").
 
-The egg pasta's icons (Pasta Dough, Fresh Pasta, Dried Pasta) are tools/pasta_art.py's.
+The egg pasta's icons (Pasta Dough, Fresh Pasta, Dried Pasta) are tools/pasta_art.py's; the Bottle of Beet Syrup and
+Beet Pulp are tools/syrup_art.py's.
 
 Usage: python3 tools/build_food_icons.py [path/to/ProjectZomboid/projectzomboid]
 Needs Pillow. Rerun after editing the colours below.
@@ -23,6 +24,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(os.environ.get("TPCORE", Path(__file__).resolve().parents[2] / "TraditionalPreservationCore")) / "tools"))
 import pzart  # noqa: E402
 import pasta_art  # noqa: E402
+import syrup_art  # noqa: E402
 
 GAME = Path.home() / ".local/share/Steam/steamapps/common/ProjectZomboid/projectzomboid"
 ICON_PACKS = ["UI2.pack", "UI.pack"]
@@ -158,7 +160,7 @@ def read_icons(game, wanted):
 def main():
     game = Path(sys.argv[1]) if len(sys.argv) > 1 else GAME
     folder = Path(__file__).resolve().parent.parent / "42" / "media" / "textures"
-    icons = read_icons(game, {source for source, _ in CROCKS.values()} | {GLASS})
+    icons = read_icons(game, {source for source, _ in CROCKS.values()} | {GLASS, syrup_art.MAPLE})
     for name, capped in JARS.items():
         jar(icons[GLASS], capped).save(folder / f"Item_{name}.png")
     for name, (source, capped) in CROCKS.items():
@@ -167,7 +169,9 @@ def main():
     paste_dollop(seed=2, peak=4, ry=7).save(folder / "Item_TomatoPasteSpoonful.png")
     for name in pasta_art.ICONS:
         pasta_art.icon(name).save(folder / f"Item_{name}.png")
-    print(f"wrote {len(CROCKS) + len(JARS) + 1 + len(pasta_art.ICONS)} icons to {folder}")
+    syrup_art.bottle_icon(icons[syrup_art.MAPLE]).save(folder / "Item_BottleOfBeetSyrup.png")
+    syrup_art.pulp_icon().save(folder / "Item_BeetPulp.png")
+    print(f"wrote {len(CROCKS) + len(JARS) + 3 + len(pasta_art.ICONS)} icons to {folder}")
 
 
 if __name__ == "__main__":

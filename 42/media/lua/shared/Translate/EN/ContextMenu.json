@@ -42,5 +42,11 @@
   "ContextMenu_TraditionalPreservationFruitVegetables_PourFrom": "%1 (%2 L)",
   "ContextMenu_TraditionalPreservationFruitVegetables_PutBack": "Put Back %1",
   "ContextMenu_TraditionalPreservationFruitVegetables_Unseal": "Unseal",
-  "ContextMenu_TraditionalPreservationFruitVegetables_RackHang_pasta": "Hang Pasta"
+  "ContextMenu_TraditionalPreservationFruitVegetables_RackHang_pasta": "Hang Pasta",
+  "ContextMenu_TraditionalPreservationFruitVegetables_BeetsInPot": "Put Beets in a Pot",
+  "ContextMenu_TraditionalPreservationFruitVegetables_BeetsIntoPot": "Put Beets In (%1)",
+  "ContextMenu_TraditionalPreservationFruitVegetables_BeetPotRow": "%1 (%2 beets)",
+  "ContextMenu_TraditionalPreservationFruitVegetables_BeetsInCauldron": "Put Beets in the Cauldron",
+  "ContextMenu_TraditionalPreservationFruitVegetables_BeetPieces": "Sugar Beets (%1)",
+  "ContextMenu_TraditionalPreservationFruitVegetables_PressBeetMash": "Press Beet Mash"
 }

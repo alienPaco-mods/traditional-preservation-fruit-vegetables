@@ -80,4 +80,43 @@ module TraditionalPreservationFruitVegetables
             diluteRatio = 0.2,
         }
     }
+
+    /* Beet syrup (TraditionalPreservationFruitVegetablesSyrup.lua): a sugar beet goes into a pot or TP Core's cauldron
+       with its water as 0.15 L of BeetMashRaw; kept steaming 2 hours it is BeetMash, pressed through a cloth into
+       BeetJuice (the pulp lifted out); kept steaming 3 hours the juice cooks down to BeetSyrup, a fifth of it. Sugar
+       beet is a white root: the mash pale, the juice amber, the syrup a dark red-brown. Raw mash left uncooked goes
+       off when its oldest beet would have (RottenBeetMash, Hazardous). Never rename them once the mod is out. */
+    fluid BeetMashRaw
+    {
+        ColorReference = Wheat,
+        DisplayName = Fluid_Name_BeetMashRaw,
+    }
+
+    fluid BeetMash
+    {
+        ColorReference = Tan,
+        DisplayName = Fluid_Name_BeetMash,
+    }
+
+    fluid BeetJuice
+    {
+        ColorReference = Peru,
+        DisplayName = Fluid_Name_BeetJuice,
+    }
+
+    fluid BeetSyrup
+    {
+        ColorReference = SaddleBrown,
+        DisplayName = Fluid_Name_BeetSyrup,
+    }
+
+    fluid RottenBeetMash
+    {
+        ColorReference = DarkOliveGreen,
+        DisplayName = Fluid_Name_RottenBeetMash,
+        Categories
+        {
+            Hazardous,
+        }
+    }
 }

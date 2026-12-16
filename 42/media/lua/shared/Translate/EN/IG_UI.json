@@ -193,5 +193,19 @@
   "IGUI_TraditionalPreservationFruitVegetables_PastaNoteAir": "It dries in a day in warm, moving air: outdoors, under a roof, by an open window or a fire. Still air or damp stops it, and wet it spoils.",
   "IGUI_TraditionalPreservationFruitVegetables_PastaRackFull": "No room on the frame",
   "IGUI_TraditionalPreservationFruitVegetables_PastaHangHelp": "Fresh Pasta dries here in about a day at 15 to 25 C in moving air; half as fast at 10 C, not at all at 5 C, in a shut room or in damp air.",
-  "IGUI_TraditionalPreservationFruitVegetables_PastaDropHang": "Hang %1 of %2"
+  "IGUI_TraditionalPreservationFruitVegetables_PastaDropHang": "Hang %1 of %2",
+  "IGUI_TraditionalPreservationFruitVegetables_BeetPotHelp": "Each beet goes in chopped with 0.15 L of clean water from what you carry. Steaming 2 hours makes mash; press it, then cook the juice down 3 hours.",
+  "IGUI_TraditionalPreservationFruitVegetables_BeetPotNoRoom": "No room for a beet and its water.",
+  "IGUI_TraditionalPreservationFruitVegetables_BeetNoPot": "No empty cooking pot or saucepan (or one of raw beet mash) carried.",
+  "IGUI_TraditionalPreservationFruitVegetables_BeetCauldronHelp": "Each beet goes in chopped with 0.15 L of clean water from what you carry. Steaming 2 hours makes mash; press it, then cook the juice down 3 hours.",
+  "IGUI_TraditionalPreservationFruitVegetables_BeetCauldronNoRoom": "No room in the cauldron for a beet and its water.",
+  "IGUI_TraditionalPreservationFruitVegetables_BeetSkill": "Needs Cooking 1.",
+  "IGUI_TraditionalPreservationFruitVegetables_BeetNoWater": "Carry clean water: 0.15 L for each beet.",
+  "IGUI_TraditionalPreservationFruitVegetables_PressHelp": "Press the mash through the %1: %2 L of juice stays, %3 Beet Pulp come out.",
+  "IGUI_TraditionalPreservationFruitVegetables_PressNoCloth": "Carry a cloth to press it through: a Cheesecloth, Dish Cloth, Ripped Sheets or a Sheet.",
+  "IGUI_TraditionalPreservationFruitVegetables_MashCooking": "Raw beet mash: mash in %1 of steaming. Goes off in %2.",
+  "IGUI_TraditionalPreservationFruitVegetables_MashCooked": "Beet mash: press it through a cloth (Press Beet Mash).",
+  "IGUI_TraditionalPreservationFruitVegetables_JuiceCooking": "Beet juice: syrup in %1 of steaming.",
+  "IGUI_TraditionalPreservationFruitVegetables_SyrupCooked": "Beet syrup: fill a pot from the cauldron, then Bottle Beet Syrup (0.3 L a bottle).",
+  "IGUI_TraditionalPreservationFruitVegetables_MashRotten": "Rotten beet mash: empty it."
 }

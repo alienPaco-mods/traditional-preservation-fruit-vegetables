@@ -3,5 +3,10 @@
   "Fluid_Name_TomatoPaste": "Tomato Paste (Cooked)",
   "Fluid_Name_RottenTomatoPulp": "Tomato Pulp (Rotten)",
   "Fluid_Name_KrautBrine": "Brine (Kraut)",
-  "Fluid_Name_RottenKrautBrine": "Brine (Kraut, Mouldy)"
+  "Fluid_Name_RottenKrautBrine": "Brine (Kraut, Mouldy)",
+  "Fluid_Name_BeetMashRaw": "Beet Mash (Raw)",
+  "Fluid_Name_BeetMash": "Beet Mash",
+  "Fluid_Name_BeetJuice": "Beet Juice",
+  "Fluid_Name_BeetSyrup": "Beet Syrup",
+  "Fluid_Name_RottenBeetMash": "Beet Mash (Rotten)"
 }

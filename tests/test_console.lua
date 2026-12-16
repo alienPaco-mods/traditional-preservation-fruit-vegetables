@@ -12,6 +12,7 @@ function getClimateManager()
 end
 SandboxVars = { TraditionalPreservationFruitVegetables = { FermentDays = 20 } }
 function getCell() return { getGridSquare = function() return nil end } end
+function getScriptManager() return { FindItem = function() return nil end } end
 local player = H.player({ z = -1 })
 function getPlayer() return player end
 

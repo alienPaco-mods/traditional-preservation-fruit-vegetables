@@ -366,4 +366,78 @@ module TraditionalPreservationFruitVegetables
             item 1 TraditionalPreservationFruitVegetables.FreshPasta,
         }
     }
+
+    /* Beet syrup (TraditionalPreservationFruitVegetablesSyrup.lua; NewChains_Design section 5, Route A). Beet Pulp:
+       what Press Beet Mash lifts out of the cloth, 2 a pot batch; trough feed (a Vegetables food), not eaten. */
+    item BeetPulp
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.5,
+        Icon = BeetPulp,
+        CantEat = true,
+        FoodType = Vegetables,
+        DaysFresh = 3,
+        DaysTotallyRotten = 6,
+        HungerChange = -10.0,
+        Calories = 180.0,
+        Carbohydrates = 40.0,
+        Lipids = 0.0,
+        Proteins = 3.0,
+        StaticModel = HayTuft,
+        WorldStaticModel = HayTuft,
+        Tooltip = Tooltip_TraditionalPreservationFruitVegetables_BeetPulp,
+    }
+
+    /* A bottle of beet syrup: 0.3 L, one pot batch of 10 beets, about Maple Syrup's size and food. Its uses are its
+       hunger: vanilla's sugar recipes take it by its tag (base:sugar), and it sweetens dishes as Maple Syrup and Sugar
+       do. Keeps about a year anywhere (at about 78% sugar it barely spoils). Used up any way (a craft, a dish, drunk)
+       it leaves an empty Crafted Bottle, as vanilla's Mayonnaise leaves its jar (ReplaceOnUse). */
+    item BottleOfBeetSyrup
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.6,
+        Icon = BottleOfBeetSyrup,
+        CantBeFrozen = true,
+        EatType = GlugFood,
+        EvolvedRecipe = HotDrink:1;Toast:1;Oatmeal:3;Pancakes:3;ConeIcecream:3,
+        Spice = true,
+        DaysFresh = 365,
+        DaysTotallyRotten = 450,
+        HungerChange = -45.0,
+        UnhappyChange = -10,
+        Calories = 1100.0,
+        Carbohydrates = 270.0,
+        Lipids = 0.0,
+        Proteins = 3.0,
+        CustomContextMenu = Drink,
+        CustomEatSound = DrinkingFromCan,
+        StaticModel = MapleSyrup_Ground,
+        WorldStaticModel = MapleSyrup_Ground,
+        FoodType = Sugar,
+        Tags = base:sugar,
+        ReplaceOnUse = Base.BottleCrafted,
+        Tooltip = Tooltip_TraditionalPreservationFruitVegetables_BottleOfBeetSyrup,
+    }
+
+    /* Fills an empty bottle with 0.3 L of syrup from a pot or saucepan (fill one from the cauldron first). */
+    craftRecipe BottleBeetSyrup
+    {
+        timedAction = Making,
+        time = 40,
+        Tags = InHandCraft;CanBeDoneFromFloor;Cooking,
+        category = Cooking,
+        OnTest = TraditionalPreservationFruitVegetables.syrupBottleReady,
+        inputs
+        {
+            item 1 [*],
+            -fluid 0.3 [BeetSyrup],
+            item 1 [Base.BeerImported;Base.Brandy;Base.Champagne;Base.Cider;Base.CoffeeLiquer;Base.Curacao;Base.Gin;Base.Grenadine;Base.Port;Base.Rum;Base.Scotch;Base.Sherry;Base.Tequila;Base.Vermouth;Base.Vodka;Base.Whiskey;Base.Wine;Base.Wine2;Base.WineOpen;Base.Wine2Open;Base.WineAged;Base.WineScrewtop;Base.BottleCrafted;Base.WaterBottle;Base.PopBottle;Base.PopBottleRare;Base.MilkBottle] flags[ItemCount] mode:destroy,
+        }
+        outputs
+        {
+            item 1 TraditionalPreservationFruitVegetables.BottleOfBeetSyrup,
+        }
+    }
 }
