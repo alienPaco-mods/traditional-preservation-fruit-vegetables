@@ -197,6 +197,7 @@ Cabbages, turnips and kale salted and pressed under a stone until their own juic
 | **Draw Starter** | 1 L from a ready barrel with kraut in it, once |
 | **Add Starter** | While packing: 1 L of good **Brine (Kraut)**. The batch sours 25% faster |
 | **Drain Brine** | The brine stays when the last portion is out, and so does the barrel. Drain it to move it |
+| **Pour Out the Mouldy Brine** | Brine gone mouldy: onto the floor, no container needed |
 | **Pour In Brine**, **Put Back** | Up to 9 L into an empty barrel, then fresh kraut back under it: 0.15 L a portion |
 
 **Brine (Kraut)** is drinkable. It goes mouldy in about 3 weeks at 20 C, 2 months at 8 C.

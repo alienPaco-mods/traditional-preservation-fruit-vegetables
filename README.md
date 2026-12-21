@@ -171,7 +171,8 @@ down where it will sour and keep.
 **The brine** (art/kraut_brine_mock.png): Salt and Compress makes **0.15 L of brine a head** (a brine tank in the
 window). From a ready barrel with kraut in it, **Draw Starter** takes **1 L at most**, once, for the next barrel. When the
 last portion is out the brine stays (**Brine**: it ages as Brine (Kraut), mouldy in about 3 weeks at 20 C, about 2 months
-at 8 C) and the barrel stays put until **Drain Brine** empties it into carried containers. To move a barrel of kraut:
+at 8 C) and the barrel stays put until **Drain Brine** empties it into carried containers (brine gone mouldy:
+**Pour Out the Mouldy Brine** onto the floor, no container needed). To move a barrel of kraut:
 take it all out, drain, move, **Pour In Brine** (up to 9 L), then **Put Back** the kraut (the menu, or drag it onto the
 barrel): **0.15 L of brine a portion**, as many as it covers, fresh ones only; each keeps its own age and keeps by place
 again, and the oldest sets when the barrel spoils. **Brine (Kraut)** is drinkable (sour, salty), and its age goes with it
