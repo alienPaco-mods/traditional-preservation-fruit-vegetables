@@ -1,5 +1,11 @@
 # Changelog: Traditional Preservation (Fruits and Vegetables)
 
+## 0.0.43
+- **Fix: Bottle Beet Syrup could destroy a bottle full of syrup** (user, 2026-12-22: 278 beets, about 8.3 L of syrup,
+  bottled as 7). The bottle slot now takes empty bottles only (`IsEmpty`); the vessel's test passes a bottle of syrup,
+  so a full 1 L bottle was taken as the "empty" one and destroyed with its syrup. Empty beer bottles (0.3 L) now work
+  too. Test in `test_syrup.lua`.
+
 ## 0.0.42
 - **Beet syrup** (NewChains Route A, user 2026-12-16; mock `art/beet_syrup_mock.png`). New module
   `TraditionalPreservationFruitVegetablesSyrup.lua`, UI `TraditionalPreservationFruitVegetablesSyrupUI.lua`, action

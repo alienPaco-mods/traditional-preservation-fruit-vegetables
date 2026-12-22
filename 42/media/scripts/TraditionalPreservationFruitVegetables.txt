@@ -421,7 +421,9 @@ module TraditionalPreservationFruitVegetables
         Tooltip = Tooltip_TraditionalPreservationFruitVegetables_BottleOfBeetSyrup,
     }
 
-    /* Fills an empty bottle with 0.3 L of syrup from a pot or saucepan (fill one from the cauldron first). */
+    /* Fills an empty bottle with 0.3 L of syrup from a pot or saucepan (fill one from the cauldron first). The bottle
+       must be empty (IsEmpty): the vessel's test passes a bottle of syrup, so without it a bottle full of syrup could
+       be taken as the bottle and destroyed (user, 2026-12-22: 278 beets bottled as 7). Empty beer bottles too. */
     craftRecipe BottleBeetSyrup
     {
         timedAction = Making,
@@ -433,7 +435,7 @@ module TraditionalPreservationFruitVegetables
         {
             item 1 [*],
             -fluid 0.3 [BeetSyrup],
-            item 1 [Base.BeerImported;Base.Brandy;Base.Champagne;Base.Cider;Base.CoffeeLiquer;Base.Curacao;Base.Gin;Base.Grenadine;Base.Port;Base.Rum;Base.Scotch;Base.Sherry;Base.Tequila;Base.Vermouth;Base.Vodka;Base.Whiskey;Base.Wine;Base.Wine2;Base.WineOpen;Base.Wine2Open;Base.WineAged;Base.WineScrewtop;Base.BottleCrafted;Base.WaterBottle;Base.PopBottle;Base.PopBottleRare;Base.MilkBottle] flags[ItemCount] mode:destroy,
+            item 1 [Base.BeerImported;Base.Brandy;Base.Champagne;Base.Cider;Base.CoffeeLiquer;Base.Curacao;Base.Gin;Base.Grenadine;Base.Port;Base.Rum;Base.Scotch;Base.Sherry;Base.Tequila;Base.Vermouth;Base.Vodka;Base.Whiskey;Base.Wine;Base.Wine2;Base.WineOpen;Base.Wine2Open;Base.WineAged;Base.WineScrewtop;Base.BottleCrafted;Base.WaterBottle;Base.PopBottle;Base.PopBottleRare;Base.MilkBottle;Base.BeerEmpty;Base.BeerBottle] flags[ItemCount;IsEmpty] mode:destroy,
         }
         outputs
         {

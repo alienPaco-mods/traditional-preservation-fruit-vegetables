@@ -264,7 +264,8 @@ The Rhineland's *Rübenkraut*: sugar beets cooked, pressed and the juice boiled 
 4. Kept steaming **3 hours** the juice cooks down to **Beet Syrup**, a fifth of it: 10 beets make 0.3 L, about 1,100
    kcal. In a pot or saucepan **2 hours more scorches it** (a *Scorched Pot*, as tomato paste; **Scrape Out the
    Scorched Pan** gives the pot back). The cauldron never scorches.
-5. **Bottle Beet Syrup** (a recipe): an empty bottle (the bottles vinegar goes into) and **0.3 L** of syrup from a pot
+5. **Bottle Beet Syrup** (a recipe): an empty bottle (the bottles vinegar goes into, and empty beer bottles; it has to be
+   empty) and **0.3 L** of syrup from a pot
    or saucepan (fill one from the cauldron first) make a **Bottle of Beet Syrup**: Maple Syrup's size, 45 uses, 1,100
    kcal. It is sugar to vanilla's recipes (`base:sugar`, taken by uses), sweetens hot drinks, toast, oatmeal,
    pancakes and ice cream, and can be drunk from. It keeps about a year anywhere. Used up any way (a craft, a dish,

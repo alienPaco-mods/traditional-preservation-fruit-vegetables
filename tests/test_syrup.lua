@@ -107,6 +107,16 @@ check("raw mash goes off as its oldest beet would", select(1, ItemFluid.advance(
     == M.ROTTEN_BEET_MASH)
 
 -- Bottling
+-- The recipe's bottle slot: empty bottles only (a bottle of syrup passes the vessel's test, and was taken as the
+-- bottle and destroyed: user, 2026-12-22), empty beer bottles among them.
+do
+    local script = io.open("42/media/scripts/TraditionalPreservationFruitVegetables.txt"):read("*a")
+    local recipe = script:match("craftRecipe BottleBeetSyrup%s*(%b{})")
+    local bottleLine = recipe and recipe:match("\n%s*(item 1 %[Base%.BeerImported[^\n]*)")
+    check("the bottle slot takes empty bottles only", bottleLine ~= nil and bottleLine:find("IsEmpty", 1, true) ~= nil)
+    check("and empty beer bottles", bottleLine ~= nil and bottleLine:find("Base.BeerEmpty", 1, true) ~= nil
+        and bottleLine:find("Base.BeerBottle", 1, true) ~= nil)
+end
 check("the bottle's test: empty, or syrup; not milk", M.syrupBottleReady(vessel("Base.BottleCrafted", nil, 0, 1))
     and M.syrupBottleReady(vessel("Base.Pot", M.BEET_SYRUP, 0.3, 3)) and not M.syrupBottleReady(milk))
 
