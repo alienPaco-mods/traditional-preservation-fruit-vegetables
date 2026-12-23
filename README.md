@@ -263,13 +263,16 @@ The Rhineland's *Rübenkraut*: sugar beets cooked, pressed and the juice boiled 
    food the animals take), not eaten. Cooking XP 2.
 4. Kept steaming **3 hours** the juice cooks down to **Beet Syrup**, a fifth of it: 10 beets make 0.3 L, about 1,100
    kcal. In a pot or saucepan **2 hours more scorches it** (a *Scorched Pot*, as tomato paste; **Scrape Out the
-   Scorched Pan** gives the pot back). The cauldron never scorches.
+   Scorched Pan** gives the pot back). The cauldron never scorches. Syrup not bottled ages as a fluid (TP Core's
+   FluidAgeing, process `beetSyrup`): the bottle's **450 days** at a flat pace (Food Spoilage in, frozen not at all),
+   its age going with it when it is poured or ladled, then **Beet Syrup (Mouldy)**, which can only be emptied.
 5. **Bottle Beet Syrup** (a recipe): an empty bottle (the bottles vinegar goes into, and empty beer bottles; it has to be
    empty) and **0.3 L** of syrup from a pot
    or saucepan (fill one from the cauldron first) make a **Bottle of Beet Syrup**: Maple Syrup's size, 45 uses, 1,100
    kcal. It is sugar to vanilla's recipes (`base:sugar`, taken by uses), sweetens hot drinks, toast, oatmeal,
    pancakes and ice cream, and can be drunk from. It keeps about a year anywhere. Used up any way (a craft, a dish,
-   drunk) it leaves an empty **Crafted Bottle** (its `ReplaceOnUse`, as vanilla's Mayonnaise leaves its jar).
+   drunk) it leaves an empty **Crafted Bottle** (its `ReplaceOnUse`, as vanilla's Mayonnaise leaves its jar). The bottle
+   starts at the age of the syrup it was filled from (`M.onBottleBeetSyrup`).
 
 `TPFV.kit("syrup")`, `TPFV.give("beetSyrup")`, `TPFV.give("beetPulp")`.
 

@@ -1,6 +1,7 @@
 -- Checks beet syrup (TraditionalPreservationFruitVegetablesSyrup.lua): the beet's food set on its script, a beet's
 -- water from the containers carried, raw mash turning to mash and juice cooking down to a fifth in the cauldron,
--- pressing (juice in place, the pulp out) in a pot and the cauldron, scorching in a pot, and the bottle's test.
+-- pressing (juice in place, the pulp out) in a pot and the cauldron, scorching in a pot, the bottle's test, and the
+-- syrup's ageing as a fluid, carried into the bottle.
 -- Run from the mod folder: luajit tests/test_syrup.lua
 local H = dofile((os.getenv("TPCORE") or "../TraditionalPreservationCore") .. "/tests/harness.lua")
 local check, near = H.check, H.near
@@ -107,6 +108,35 @@ check("raw mash goes off as its oldest beet would", select(1, ItemFluid.advance(
     == M.ROTTEN_BEET_MASH)
 
 -- Bottling
+-- Syrup not bottled ages (user, 2026-12-23: as a fluid it kept for ever): the bottle's 450 days at a flat pace, then
+-- mouldy; the bottle starts at the syrup's age.
+do
+    local FluidAgeing = require "TraditionalPreservationCore/FluidAgeing"
+    local kind = M.SYRUP_FLUID_KIND
+    check("syrup ages as a fluid: 450 days, the same at any heat, mouldy after",
+        FluidAgeing.fluidKindOf(M.BEET_SYRUP) == kind and kind.spoilHours == 450 * 24
+        and M.syrupRate(-5) == 1 and M.syrupRate(30) == 1
+        and FluidAgeing.stage({ age = 449 * 24 }, kind) == "Fresh" and FluidAgeing.stage({ age = 450 * 24 }, kind) == "Spoiled"
+        and kind.spoiledOf[M.BEET_SYRUP] == M.MOULDY_BEET_SYRUP)
+    local now = getGameTime():getWorldAgeHours()
+    local pot = vessel("Base.Pot", M.BEET_SYRUP, 0, 3)
+    local fluidAge = FluidAgeing.newFluidAge(kind, M.getLedger(), now, "Kitchen")
+    fluidAge.age = 120 * 24
+    pot.modData[FluidAgeing.KEY] = fluidAge
+    local bottle = { age = 0 }
+    function bottle:getFullType() return M.SYRUP_BOTTLE end
+    function bottle:setAge(days) self.age = days end
+    local fresh = { age = 0 }
+    function fresh:getFullType() return M.SYRUP_BOTTLE end
+    function fresh:setAge(days) self.age = days end
+    M.onBottleBeetSyrup({ getAllKeepInputItems = function() return H.list({ pot }) end,
+        getAllCreatedItems = function() return H.list({ bottle }) end })
+    M.onBottleBeetSyrup({ getAllKeepInputItems = function() return H.list({ vessel("Base.Pot", M.BEET_SYRUP, 0.3, 3) }) end,
+        getAllCreatedItems = function() return H.list({ fresh }) end })
+    check("a bottle from syrup 120 days old starts 120 days old; syrup with no record, new", near(bottle.age, 120)
+        and fresh.age == 0)
+end
+
 -- The recipe's bottle slot: empty bottles only (a bottle of syrup passes the vessel's test, and was taken as the
 -- bottle and destroyed: user, 2026-12-22), empty beer bottles among them.
 do

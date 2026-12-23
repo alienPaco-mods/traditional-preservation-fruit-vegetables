@@ -97,5 +97,7 @@ CauldronUI.addNotes(function(fireView, notes)
         table.insert(notes, getText("IGUI_" .. P .. "_SyrupCooked"))
     elseif cauldron.fluid == M.ROTTEN_BEET_MASH then
         table.insert(notes, getText("IGUI_" .. P .. "_MashRotten"))
+    elseif cauldron.fluid == M.MOULDY_BEET_SYRUP then
+        table.insert(notes, getText("IGUI_" .. P .. "_SyrupMouldy"))
     end
 end)

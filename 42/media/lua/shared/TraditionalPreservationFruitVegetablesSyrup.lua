@@ -8,13 +8,15 @@
 -- Scrape Out); the cauldron never scorches. Raw mash goes off when its oldest beet would have. Bottle Beet Syrup
 -- (a recipe) fills an empty bottle with BOTTLE_L of it: a Bottle of Beet Syrup, sugar in recipes (base:sugar, used by
 -- uses), a sweetener in dishes; used up any way it leaves an empty Crafted Bottle (its script's ReplaceOnUse, as
--- vanilla's Mayonnaise leaves its jar). The Sugar Beet's food is corrected to a modern beet's (about 18% sugar), so the syrup's food is honest.
+-- vanilla's Mayonnaise leaves its jar). Syrup not bottled ages on TP Core's FluidAgeing at the bottle's flat pace,
+-- wherever it is poured, and the bottle starts at the syrup's age, so a vessel never keeps it longer than a bottle. The Sugar Beet's food is corrected to a modern beet's (about 18% sugar), so the syrup's food is honest.
 -- Required by TraditionalPreservationFruitVegetables.lua.
 TraditionalPreservationFruitVegetables = TraditionalPreservationFruitVegetables or {}
 local M = TraditionalPreservationFruitVegetables
 local ItemFluid = require "TraditionalPreservationCore/ItemFluid"
 local CauldronFluid = require "TraditionalPreservationCore/CauldronFluid"
 local Container = require "TraditionalPreservationCore/Container"
+local FluidAgeing = require "TraditionalPreservationCore/FluidAgeing"
 
 M.SUGAR_BEET = "Base.SugarBeet"
 M.SUGAR_BEETS = { [M.SUGAR_BEET] = true }
@@ -27,6 +29,7 @@ M.BEET_MASH = "BeetMash"
 M.BEET_JUICE = "BeetJuice"
 M.BEET_SYRUP = "BeetSyrup"
 M.ROTTEN_BEET_MASH = "RottenBeetMash"
+M.MOULDY_BEET_SYRUP = "MouldyBeetSyrup"
 M.BEET_PIECE_ML = 150           -- a chopped beet and its water: 10 beets in a pot are 1.5 L
 M.BEET_WATER_ML = 150           -- the clean water a beet goes in with
 M.MASH_COOK_HOURS = 2
@@ -54,6 +57,29 @@ CauldronFluid.staysIn(M.RAW_BEET_MASH)
 CauldronFluid.staysIn(M.BEET_MASH)
 CauldronFluid.staysIn(M.ROTTEN_BEET_MASH)
 CauldronFluid.turnsHot(M.BEET_JUICE, M.BEET_SYRUP, M.SYRUP_COOK_HOURS, nil, M.SYRUP_SHRINK)
+ItemFluid.staysIn(M.MOULDY_BEET_SYRUP)
+CauldronFluid.staysIn(M.MOULDY_BEET_SYRUP)
+
+-- Syrup not yet bottled ages as tomato paste does, on TP Core's FluidAgeing (user, 2026-12-23: as a fluid it kept for
+-- ever, and bottled late it made a new bottle): its age goes with it when it is poured or ladled, and Bottle Beet
+-- Syrup gives the bottle that age. The bottle's time (DaysTotallyRotten, 450 days) at a flat pace, as vanilla ages the
+-- bottle by the clock; Food Spoilage in, frozen not at all. Then it is Beet Syrup (Mouldy), only emptied.
+M.SYRUP_PROCESS = "beetSyrup"
+M.SYRUP_SPOIL_HOURS = 450 * 24
+function M.syrupRate()
+    return 1
+end
+M.PROCESSES[M.SYRUP_PROCESS] = M.syrupRate
+M.SYRUP_FLUID_KIND = FluidAgeing.register({
+    process = M.SYRUP_PROCESS,
+    rate = M.syrupRate,
+    turnHours = M.SYRUP_SPOIL_HOURS,
+    spoilHours = M.SYRUP_SPOIL_HOURS,
+    fresh = { [M.BEET_SYRUP] = M.MOULDY_BEET_SYRUP },
+    spoiled = { [M.BEET_SYRUP] = M.MOULDY_BEET_SYRUP },
+    getLedger = function() return M.getLedger() end,
+    speed = FluidAgeing.foodRotSpeed,
+})
 
 -- The beet's food, set on its script before any beet is made.
 function M.applyBeetFood()
@@ -154,4 +180,29 @@ function M.syrupBottleReady(item)
     local fluid = item.getFluidContainer and item:getFluidContainer()
     if fluid == nil or fluid:isEmpty() then return true end
     return Container.fluidIn(fluid) == M.BEET_SYRUP
+end
+
+-- The days of age of the syrup a vessel holds (or held: the recipe has taken the syrup by OnCreate, and an emptied
+-- vessel keeps its record until the next look), brought up to now; nil with none.
+function M.syrupAgeDays(item, now)
+    local saved = item:getModData()[FluidAgeing.KEY]
+    if not saved or saved.process ~= M.SYRUP_PROCESS then return nil end
+    local fluidAge = FluidAgeing.advance(FluidAgeing.copy(saved), M.SYRUP_FLUID_KIND, M.getLedger(), now, saved.place)
+    return fluidAge.age / 24
+end
+
+-- Bottle Beet Syrup's OnCreate: the bottle starts at the age of the syrup it was filled from.
+function M.onBottleBeetSyrup(craftRecipeData)
+    local now = getGameTime():getWorldAgeHours()
+    local days
+    local kept = craftRecipeData:getAllKeepInputItems()
+    for i = 0, kept:size() - 1 do
+        days = days or M.syrupAgeDays(kept:get(i), now)
+    end
+    if not days then return end
+    local created = craftRecipeData:getAllCreatedItems()
+    for i = 0, created:size() - 1 do
+        local bottle = created:get(i)
+        if bottle:getFullType() == M.SYRUP_BOTTLE then bottle:setAge(days) end
+    end
 end

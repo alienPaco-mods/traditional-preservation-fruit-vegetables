@@ -207,5 +207,6 @@
   "IGUI_TraditionalPreservationFruitVegetables_MashCooked": "Beet mash: press it through a cloth (Press Beet Mash).",
   "IGUI_TraditionalPreservationFruitVegetables_JuiceCooking": "Beet juice: syrup in %1 of steaming.",
   "IGUI_TraditionalPreservationFruitVegetables_SyrupCooked": "Beet syrup: fill a pot from the cauldron, then Bottle Beet Syrup (0.3 L a bottle).",
-  "IGUI_TraditionalPreservationFruitVegetables_MashRotten": "Rotten beet mash: empty it."
+  "IGUI_TraditionalPreservationFruitVegetables_MashRotten": "Rotten beet mash: empty it.",
+  "IGUI_TraditionalPreservationFruitVegetables_SyrupMouldy": "Mouldy beet syrup: empty it."
 }

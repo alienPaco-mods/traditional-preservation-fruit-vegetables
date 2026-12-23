@@ -110,6 +110,16 @@ module TraditionalPreservationFruitVegetables
         DisplayName = Fluid_Name_BeetSyrup,
     }
 
+    fluid MouldyBeetSyrup
+    {
+        ColorReference = DarkOliveGreen,
+        DisplayName = Fluid_Name_MouldyBeetSyrup,
+        Categories
+        {
+            Hazardous,
+        }
+    }
+
     fluid RottenBeetMash
     {
         ColorReference = DarkOliveGreen,

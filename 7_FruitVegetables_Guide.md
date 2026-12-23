@@ -269,7 +269,7 @@ Sugar beets cooked, pressed and boiled down to a dark syrup that sweetens like s
 2. Keep it steaming **2 hours**: Beet Mash.
 3. **Press Beet Mash** through a carried cloth. The juice stays in the pot; 2 **Beet Pulp** come out, feed for the troughs.
 4. Keep the juice steaming **3 hours**: Beet Syrup, a fifth of it (0.3 L from 10 beets). In a pot, 2 hours more scorches it.
-5. **Bottle Beet Syrup** into an empty bottle: a **Bottle of Beet Syrup**, 1,100 kcal. Recipes take it as sugar, and it keeps about a year. An empty bottle comes back once it is used up.
+5. **Bottle Beet Syrup** into an empty bottle: a **Bottle of Beet Syrup**, 1,100 kcal. Recipes take it as sugar, and it keeps about a year, counted from when the syrup was cooked: syrup left in a pot ages just the same, and goes mouldy. An empty bottle comes back once it is used up.
 
 A sugar beet is now worth 150 kcal, about a modern beet's.
 

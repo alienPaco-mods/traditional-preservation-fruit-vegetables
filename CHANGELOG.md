@@ -1,5 +1,13 @@
 # Changelog: Traditional Preservation (Fruits and Vegetables)
 
+## 0.0.44
+- **Fix: beet syrup kept for ever as a fluid** (user, 2026-12-23). Syrup in a pot, saucepan or the cauldron had no
+  clock, and bottled late it made a new bottle. It now ages on TP Core's FluidAgeing (process `beetSyrup`) at the
+  bottle's 450 days, flat by the clock (Food Spoilage in, frozen not at all), its age going with it when poured or
+  ladled; then it is **Beet Syrup (Mouldy)** (new fluid `MouldyBeetSyrup`, hazardous, only emptied). Bottle Beet Syrup
+  gets an OnCreate (`onBottleBeetSyrup`): the bottle starts at the syrup's age. The fluid now reads "Beet Syrup
+  (Fresh)". Syrup already in a vessel starts its clock when the update loads. Tests in `test_syrup.lua`.
+
 ## 0.0.43
 - **Fix: Bottle Beet Syrup could destroy a bottle full of syrup** (user, 2026-12-22: 278 beets, about 8.3 L of syrup,
   bottled as 7). The bottle slot now takes empty bottles only (`IsEmpty`); the vessel's test passes a bottle of syrup,

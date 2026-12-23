@@ -431,6 +431,7 @@ module TraditionalPreservationFruitVegetables
         Tags = InHandCraft;CanBeDoneFromFloor;Cooking,
         category = Cooking,
         OnTest = TraditionalPreservationFruitVegetables.syrupBottleReady,
+        OnCreate = TraditionalPreservationFruitVegetables.onBottleBeetSyrup,
         inputs
         {
             item 1 [*],
