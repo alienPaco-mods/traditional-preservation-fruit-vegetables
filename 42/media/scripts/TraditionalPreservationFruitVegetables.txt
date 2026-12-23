@@ -401,7 +401,7 @@ module TraditionalPreservationFruitVegetables
         Icon = BottleOfBeetSyrup,
         CantBeFrozen = true,
         EatType = GlugFood,
-        EvolvedRecipe = HotDrink:1;Toast:1;Oatmeal:3;Pancakes:3;ConeIcecream:3,
+        EvolvedRecipe = HotDrink:1;Toast:1;Sandwich:2;Oatmeal:3;Pancakes:3;ConeIcecream:3,
         Spice = true,
         DaysFresh = 365,
         DaysTotallyRotten = 450,

@@ -1,5 +1,9 @@
 # Changelog: Traditional Preservation (Fruits and Vegetables)
 
+## 0.0.45
+- **Beet syrup goes in sandwiches** (user, 2026-12-23): Bottle of Beet Syrup's EvolvedRecipe gets `Sandwich:2`, as
+  vanilla's Honey.
+
 ## 0.0.44
 - **Fix: beet syrup kept for ever as a fluid** (user, 2026-12-23). Syrup in a pot, saucepan or the cauldron had no
   clock, and bottled late it made a new bottle. It now ages on TP Core's FluidAgeing (process `beetSyrup`) at the
